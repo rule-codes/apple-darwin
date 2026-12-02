@@ -1,4 +1,4 @@
-# darwin-standard
+# apple-darwin
 
 Use this package when you need what Darwin offers beyond POSIX: kqueue, file cloning, extended attributes, `sysctl`, the images and sections dyld has loaded, and Spotlight metadata attribute names. Each area is its own product. Start from `Darwin.Kernel.Event.Queue` for kqueue, `Darwin.Kernel.File.Clone` or `Darwin.Kernel.Copy.Clone` for cloning, `Darwin.File.Stats` for file status with birth time, `Darwin.Loader.Image` and `Darwin.Loader.Section` for loaded images, and `Darwin.Metadata.Attribute` for Spotlight. For calls POSIX already defines, use swift-iso-9945.
 

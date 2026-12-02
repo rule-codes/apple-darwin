@@ -3,7 +3,7 @@
 import PackageDescription
 
 let package = Package(
-    name: "darwin-standard",
+    name: "apple-darwin",
     platforms: [
         .macOS(.v27),
         .iOS(.v27),
