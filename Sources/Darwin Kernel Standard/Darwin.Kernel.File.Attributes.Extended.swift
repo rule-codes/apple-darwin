@@ -1,15 +1,15 @@
 #if canImport(Darwin)
 
-    @_spi(Syscall) public import ISO_9945_Core
-    public import Darwin_Standard_Core
+    @_spi(Syscall) public import ISO_9945
+    public import Apple_Darwin
     internal import Darwin
 
-    extension Darwin_Standard_Core::Darwin.Kernel.File.Attributes {
+    extension Apple_Darwin::Darwin.Kernel.File.Attributes {
 
         public enum Extended {}
     }
 
-    extension Darwin_Standard_Core::Darwin.Kernel.File.Attributes.Extended {
+    extension Apple_Darwin::Darwin.Kernel.File.Attributes.Extended {
 
         public struct Error: Swift::Error, Sendable {
             public let code: Error::Error.Code
@@ -20,7 +20,7 @@
         }
     }
 
-    extension Darwin_Standard_Core::Darwin.Kernel.File.Attributes.Extended.Error {
+    extension Apple_Darwin::Darwin.Kernel.File.Attributes.Extended.Error {
 
         public static let notFound = Error(code: .posix(ENOATTR))
 
@@ -34,7 +34,7 @@
         }
     }
 
-    extension Darwin_Standard_Core::Darwin.Kernel.File.Attributes.Extended {
+    extension Apple_Darwin::Darwin.Kernel.File.Attributes.Extended {
 
         @unsafe
         internal static func list(
@@ -84,7 +84,7 @@
         }
     }
 
-    extension Darwin_Standard_Core::Darwin.Kernel.File.Attributes.Extended {
+    extension Apple_Darwin::Darwin.Kernel.File.Attributes.Extended {
 
         @unsafe
         internal static func get(
@@ -137,7 +137,7 @@
         }
     }
 
-    extension Darwin_Standard_Core::Darwin.Kernel.File.Attributes.Extended {
+    extension Apple_Darwin::Darwin.Kernel.File.Attributes.Extended {
 
         @unsafe
         internal static func set(
@@ -181,7 +181,7 @@
         }
     }
 
-    extension Darwin_Standard_Core::Darwin.Kernel.File.Attributes.Extended {
+    extension Apple_Darwin::Darwin.Kernel.File.Attributes.Extended {
 
         @unsafe
         internal static func remove(
@@ -209,7 +209,7 @@
         }
     }
 
-    extension Darwin_Standard_Core::Darwin.Kernel.File.Attributes.Extended {
+    extension Apple_Darwin::Darwin.Kernel.File.Attributes.Extended {
 
         internal static func copyAll(
             fromFd source: Int32,
@@ -242,7 +242,7 @@
         }
     }
 
-    extension Darwin_Standard_Core::Darwin.Kernel.File.Attributes.Extended {
+    extension Apple_Darwin::Darwin.Kernel.File.Attributes.Extended {
 
         private static func parseNullSeparatedStrings(
             _ buffer: [CChar],
@@ -285,7 +285,7 @@
         }
     }
 
-    extension Darwin_Standard_Core::Darwin.Kernel.File.Attributes.Extended {
+    extension Apple_Darwin::Darwin.Kernel.File.Attributes.Extended {
 
         public static func list(
             path: borrowing Path.Borrowed,
@@ -378,7 +378,7 @@
         }
     }
 
-    extension Darwin_Standard_Core::Darwin.Kernel.File.Attributes.Extended {
+    extension Apple_Darwin::Darwin.Kernel.File.Attributes.Extended {
 
         public static func list(
             _ descriptor: borrowing ISO.`9945`.Kernel.Descriptor

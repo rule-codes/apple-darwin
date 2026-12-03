@@ -1,6 +1,6 @@
-public import Darwin_Standard_Core
+public import Apple_Darwin
 
-extension Darwin_Standard_Core::Darwin.Metadata.Attribute {
+extension Apple_Darwin::Darwin.Metadata.Attribute {
 
     /// The kind of value a Spotlight metadata attribute takes, as the attribute reference states it
     /// ("a CFString", "a CFArray of CFStrings").

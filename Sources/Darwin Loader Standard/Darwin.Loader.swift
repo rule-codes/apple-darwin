@@ -1,8 +1,8 @@
 #if Loader
-    public import Darwin_Standard_Core
+    public import Apple_Darwin
     import Loader_Vocabulary
 
-    extension Darwin_Standard_Core::Darwin {
+    extension Apple_Darwin::Darwin {
 
         public enum Loader: Sendable {}
     }

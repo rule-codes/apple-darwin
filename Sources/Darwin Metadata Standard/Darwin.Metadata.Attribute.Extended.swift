@@ -1,6 +1,6 @@
-public import Darwin_Standard_Core
+public import Apple_Darwin
 
-extension Darwin_Standard_Core::Darwin.Metadata.Attribute {
+extension Apple_Darwin::Darwin.Metadata.Attribute {
 
     /// The extended attribute that carries a Spotlight metadata attribute on a file.
     ///
@@ -11,13 +11,13 @@ extension Darwin_Standard_Core::Darwin.Metadata.Attribute {
         /// The extended attribute's name: `com.apple.metadata:` followed by the attribute's name.
         public let name: Swift::String
 
-        public init(_ attribute: Darwin_Standard_Core::Darwin.Metadata.Attribute) {
+        public init(_ attribute: Apple_Darwin::Darwin.Metadata.Attribute) {
             self.name = Self.prefix + attribute.name
         }
     }
 }
 
-extension Darwin_Standard_Core::Darwin.Metadata.Attribute.Extended {
+extension Apple_Darwin::Darwin.Metadata.Attribute.Extended {
 
     /// The prefix every Spotlight metadata extended attribute's name begins with.
     public static let prefix: Swift::String = "com.apple.metadata:"

@@ -1,19 +1,19 @@
 #if Loader
     #if os(macOS) || os(iOS) || os(tvOS) || os(watchOS) || os(visionOS)
 
-        public import Darwin_Standard_Core
+        public import Apple_Darwin
         public import Tagged
         import Cardinal
         import Ordinal
         internal import Darwin.Mach
         internal import MachO
 
-        extension Darwin_Standard_Core::Darwin.Loader {
+        extension Apple_Darwin::Darwin.Loader {
 
             public enum Image {}
         }
 
-        extension Darwin_Standard_Core::Darwin.Loader.Image {
+        extension Apple_Darwin::Darwin.Loader.Image {
 
             public static var count: Count {
                 Count(_unchecked: Cardinal(UInt(_dyld_image_count())))
@@ -40,7 +40,7 @@
             }
         }
 
-        extension Darwin_Standard_Core::Darwin.Loader.Image {
+        extension Apple_Darwin::Darwin.Loader.Image {
 
             public static func withPathBytes<R: ~Copyable>(
                 at index: Index,

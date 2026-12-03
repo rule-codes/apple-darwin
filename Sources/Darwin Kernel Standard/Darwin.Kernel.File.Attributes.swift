@@ -1,7 +1,7 @@
 #if canImport(Darwin)
-    public import Darwin_Standard_Core
+    public import Apple_Darwin
 
-    extension Darwin_Standard_Core::Darwin.Kernel.File {
+    extension Apple_Darwin::Darwin.Kernel.File {
 
         public enum Attributes {}
     }

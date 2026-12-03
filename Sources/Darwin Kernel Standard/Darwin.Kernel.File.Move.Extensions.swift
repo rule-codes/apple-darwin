@@ -1,6 +1,6 @@
 #if canImport(Darwin)
 
-    public import ISO_9945_Core
+    public import ISO_9945
     internal import Darwin
 
     extension ISO.`9945`.Kernel.File.Move {

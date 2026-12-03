@@ -1,15 +1,15 @@
 #if canImport(Darwin)
 
-    public import Darwin_Standard_Core
+    public import Apple_Darwin
     public import Error
     internal import Darwin
 
-    extension Darwin_Standard_Core::Darwin.Kernel {
+    extension Apple_Darwin::Darwin.Kernel {
 
         public enum Sysctl {}
     }
 
-    extension Darwin_Standard_Core::Darwin.Kernel.Sysctl {
+    extension Apple_Darwin::Darwin.Kernel.Sysctl {
 
         public struct Error: Swift::Error, Sendable {
             public let code: Error::Error.Code
@@ -20,7 +20,7 @@
         }
     }
 
-    extension Darwin_Standard_Core::Darwin.Kernel.Sysctl.Error {
+    extension Apple_Darwin::Darwin.Kernel.Sysctl.Error {
 
         @usableFromInline
         internal static func current() -> Self {
@@ -28,7 +28,7 @@
         }
     }
 
-    extension Darwin_Standard_Core::Darwin.Kernel.Sysctl {
+    extension Apple_Darwin::Darwin.Kernel.Sysctl {
 
         public static func byName<T: FixedWidthInteger>(
             _ name: Swift::String,

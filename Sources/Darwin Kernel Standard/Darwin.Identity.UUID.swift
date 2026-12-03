@@ -1,18 +1,18 @@
 #if canImport(Darwin)
     import Darwin_Kernel_Shims
-    public import Darwin_Standard_Core
+    public import Apple_Darwin
 
-    extension Darwin_Standard_Core::Darwin {
+    extension Apple_Darwin::Darwin {
 
         public enum Identity {}
     }
 
-    extension Darwin_Standard_Core::Darwin.Identity {
+    extension Apple_Darwin::Darwin.Identity {
 
         public enum UUID {}
     }
 
-    extension Darwin_Standard_Core::Darwin.Identity.UUID {
+    extension Apple_Darwin::Darwin.Identity.UUID {
 
         public typealias Bytes = (
             UInt8, UInt8, UInt8, UInt8, UInt8, UInt8, UInt8, UInt8,

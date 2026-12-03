@@ -1,7 +1,7 @@
 #if os(macOS) || os(iOS) || os(tvOS) || os(watchOS) || os(visionOS)
 
     public import Error
-    import ISO_9945_Core
+    import ISO_9945
 
     extension Darwin.Kernel.Event.Queue {
 

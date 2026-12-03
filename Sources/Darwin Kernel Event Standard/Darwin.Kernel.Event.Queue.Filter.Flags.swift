@@ -1,4 +1,4 @@
-import ISO_9945_Core
+import ISO_9945
 
 #if os(macOS) || os(iOS) || os(tvOS) || os(watchOS) || os(visionOS)
     internal import Darwin

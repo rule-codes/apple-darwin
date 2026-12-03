@@ -1,6 +1,6 @@
-public import Darwin_Standard_Core
+public import Apple_Darwin
 
-extension Darwin_Standard_Core::Darwin {
+extension Apple_Darwin::Darwin {
 
     public enum File: Sendable {}
 }

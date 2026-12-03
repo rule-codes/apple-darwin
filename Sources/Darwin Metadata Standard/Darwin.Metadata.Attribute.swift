@@ -1,6 +1,6 @@
-public import Darwin_Standard_Core
+public import Apple_Darwin
 
-extension Darwin_Standard_Core::Darwin.Metadata {
+extension Apple_Darwin::Darwin.Metadata {
 
     /// A Spotlight metadata attribute: its name as `MDItem.h` spells it, and the kind of value it takes.
     public struct Attribute: Sendable, Hashable {
@@ -18,7 +18,7 @@ extension Darwin_Standard_Core::Darwin.Metadata {
     }
 }
 
-extension Darwin_Standard_Core::Darwin.Metadata.Attribute {
+extension Apple_Darwin::Darwin.Metadata.Attribute {
 
     /// The extended attribute that carries this attribute on a file: `com.apple.metadata:<name>`.
     public var extended: Extended {
@@ -26,7 +26,7 @@ extension Darwin_Standard_Core::Darwin.Metadata.Attribute {
     }
 }
 
-extension Darwin_Standard_Core::Darwin.Metadata.Attribute {
+extension Apple_Darwin::Darwin.Metadata.Attribute {
 
     /// `kMDItemTitle`: the title of the item. A string.
     public static let kMDItemTitle = Self(name: "kMDItemTitle", kind: .string)

@@ -12,6 +12,7 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
+        .library(name: "Apple Darwin", targets: ["Apple Darwin"]),
         .library(
             name: "Darwin Kernel Standard",
             targets: ["Darwin Kernel Standard"]
@@ -99,9 +100,9 @@ let package = Package(
     targets: [
 
         .target(
-            name: "Darwin Standard Core",
+            name: "Apple Darwin",
             dependencies: [
-                .product(name: "ISO 9945 Core", package: "iso-9945")
+                .product(name: "ISO 9945", package: "iso-9945")
             ]
         ),
 
@@ -118,7 +119,7 @@ let package = Package(
             name: "Darwin Kernel Standard",
             dependencies: [
                 .product(name: "Standard Library Extensions Span", package: "standard-library-extensions"),
-                .target(name: "Darwin Standard Core"),
+                .target(name: "Apple Darwin"),
                 .target(name: "Darwin Kernel Shims"),
                 .product(name: "Random", package: "random"),
                 .product(name: "Time", package: "time"),
@@ -130,7 +131,7 @@ let package = Package(
         .target(
             name: "Darwin Kernel Event Standard",
             dependencies: [
-                .target(name: "Darwin Standard Core"),
+                .target(name: "Apple Darwin"),
                 .target(name: "Darwin Kernel Time Standard"),
                 .product(name: "Error", package: "error"),
                 .product(name: "ISO 9945 Kernel", package: "iso-9945"),
@@ -150,21 +151,21 @@ let package = Package(
         .target(
             name: "Darwin Kernel Time Standard",
             dependencies: [
-                .target(name: "Darwin Standard Core")
+                .target(name: "Apple Darwin")
             ]
         ),
 
         .target(
             name: "Darwin Loader Standard",
             dependencies: [
-                .target(name: "Darwin Standard Core"),
+                .target(name: "Apple Darwin"),
                 .target(name: "Darwin Kernel Shims"),
                 .product(name: "Loader Vocabulary", package: "loader-vocabulary"),
                 .product(name: "String", package: "string"),
                 .product(name: "Tagged", package: "tagged"),
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Ordinal", package: "ordinal"),
-                .product(name: "ISO 9945 Core", package: "iso-9945"),
+                .product(name: "ISO 9945", package: "iso-9945"),
                 .product(name: "ISO 9945 Loader", package: "iso-9945"),
             ]
         ),
@@ -172,7 +173,7 @@ let package = Package(
         .target(
             name: "Darwin Memory Standard",
             dependencies: [
-                .target(name: "Darwin Standard Core"),
+                .target(name: "Apple Darwin"),
                 .target(name: "Darwin Memory Shims"),
             ]
         ),
@@ -180,7 +181,7 @@ let package = Package(
         .target(
             name: "Darwin Metadata Standard",
             dependencies: [
-                .target(name: "Darwin Standard Core")
+                .target(name: "Apple Darwin")
             ]
         ),
 
@@ -203,7 +204,7 @@ let package = Package(
             name: "Darwin Kernel Event Standard Tests",
             dependencies: [
                 .target(name: "Darwin Kernel Event Standard"),
-                .target(name: "Darwin Standard Core"),
+                .target(name: "Apple Darwin"),
                 .product(name: "ISO 9945 Kernel Test Support", package: "iso-9945"),
             ]
         ),
@@ -218,7 +219,7 @@ let package = Package(
             name: "Darwin Memory Standard Tests",
             dependencies: [
                 .target(name: "Darwin Memory Standard"),
-                .target(name: "Darwin Standard Core"),
+                .target(name: "Apple Darwin"),
             ]
         ),
         .testTarget(

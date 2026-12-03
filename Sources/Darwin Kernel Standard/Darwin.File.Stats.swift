@@ -1,6 +1,6 @@
 #if canImport(Darwin)
-    public import Darwin_Standard_Core
-    @_spi(Syscall) public import ISO_9945_Core
+    public import Apple_Darwin
+    @_spi(Syscall) public import ISO_9945
     internal import ISO_9945_Kernel
     import ISO_9945_Kernel_File
     internal import Time
@@ -8,7 +8,7 @@
 
     internal typealias PlatformStat = stat
 
-    extension Darwin_Standard_Core::Darwin.File {
+    extension Apple_Darwin::Darwin.File {
 
         public struct Stats: Sendable, Equatable {
 
@@ -24,7 +24,7 @@
         }
     }
 
-    extension Darwin_Standard_Core::Darwin.File.Stats {
+    extension Apple_Darwin::Darwin.File.Stats {
 
         @inlinable
         public var size: ISO.`9945`.Kernel.File.Size { base.size }
@@ -60,7 +60,7 @@
         public var changeTime: ISO.`9945`.Kernel.Time { base.changeTime }
     }
 
-    extension Darwin_Standard_Core::Darwin.File.Stats {
+    extension Apple_Darwin::Darwin.File.Stats {
 
         public typealias Error = ISO.`9945`.Kernel.File.Stats.Error
 
@@ -111,7 +111,7 @@
         }
     }
 
-    extension Darwin_Standard_Core::Darwin.File.Stats {
+    extension Apple_Darwin::Darwin.File.Stats {
 
         internal init(_from sb: PlatformStat) {
             let atime = Time::Time.Instant(

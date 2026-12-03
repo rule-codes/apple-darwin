@@ -1,7 +1,7 @@
 #if canImport(Darwin)
 
     import Darwin_Memory_Standard
-    import Darwin_Standard_Core
+    import Apple_Darwin
     import Testing
 
     enum `Darwin.Memory.Allocation.Statistics Tests` {}

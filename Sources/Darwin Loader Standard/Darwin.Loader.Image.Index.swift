@@ -1,13 +1,13 @@
 #if Loader
     #if os(macOS) || os(iOS) || os(tvOS) || os(watchOS) || os(visionOS)
 
-        public import Darwin_Standard_Core
+        public import Apple_Darwin
         public import Tagged
         public import Ordinal
 
-        extension Darwin_Standard_Core::Darwin.Loader.Image {
+        extension Apple_Darwin::Darwin.Loader.Image {
 
-            public typealias Index = Tagged<Darwin_Standard_Core::Darwin.Loader.Image, Ordinal>
+            public typealias Index = Tagged<Apple_Darwin::Darwin.Loader.Image, Ordinal>
         }
 
     #endif

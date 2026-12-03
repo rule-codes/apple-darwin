@@ -1,6 +1,6 @@
 #if os(macOS) || os(iOS) || os(tvOS) || os(watchOS) || os(visionOS)
     import Darwin
-    import ISO_9945_Core
+    import ISO_9945
     import Testing
 
     @testable import Darwin_Kernel_Standard

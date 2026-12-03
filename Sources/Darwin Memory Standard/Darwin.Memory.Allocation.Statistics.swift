@@ -1,9 +1,9 @@
 #if os(macOS) || os(iOS) || os(tvOS) || os(watchOS) || os(visionOS)
 
-    public import Darwin_Standard_Core
+    public import Apple_Darwin
     import Darwin_Memory_Shims
 
-    extension Darwin_Standard_Core::Darwin.Memory.Allocation {
+    extension Apple_Darwin::Darwin.Memory.Allocation {
 
         /// A snapshot of the default malloc zone: what is in use at the moment of capture,
         /// not running counts of allocations and deallocations.
@@ -22,7 +22,7 @@
         }
     }
 
-    extension Darwin_Standard_Core::Darwin.Memory.Allocation.Statistics {
+    extension Apple_Darwin::Darwin.Memory.Allocation.Statistics {
 
         public static func capture() -> Self {
             var stats = malloc_statistics_t()

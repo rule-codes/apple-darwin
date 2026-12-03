@@ -1,13 +1,13 @@
 #if os(macOS) || os(iOS) || os(tvOS) || os(watchOS) || os(visionOS)
     internal import Darwin_Kernel_Time_Standard
-    package import Darwin_Standard_Core
-    @_spi(Syscall) public import ISO_9945_Core
+    package import Apple_Darwin
+    @_spi(Syscall) public import ISO_9945
     internal import ISO_9945_Kernel
     internal import Darwin
 
     internal typealias CKevent = kevent
 
-    extension Darwin_Standard_Core::Darwin.Kernel {
+    extension Apple_Darwin::Darwin.Kernel {
 
         public enum Event: Sendable {}
     }

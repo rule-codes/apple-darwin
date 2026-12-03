@@ -2,9 +2,9 @@
     import Darwin
     import Testing
 
-    @_spi(Syscall) import ISO_9945_Core
+    @_spi(Syscall) import ISO_9945
     @testable import Darwin_Kernel_Event_Standard
-    import Darwin_Standard_Core
+    import Apple_Darwin
 
     private typealias Kernel = Darwin.Kernel
 
