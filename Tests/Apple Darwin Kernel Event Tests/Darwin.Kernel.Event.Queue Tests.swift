@@ -11,7 +11,9 @@
     extension Kernel.Event.Queue.Test {
 
         static func closeNoThrow(_ rawDescriptor: Int32) {
-            try? ISO.`9945`.Kernel.Close.close(ISO.`9945`.Kernel.Descriptor(_rawValue: rawDescriptor))
+            do {
+                try ISO.`9945`.Kernel.Close.close(ISO.`9945`.Kernel.Descriptor(_rawValue: rawDescriptor))
+            } catch {}
         }
     }
 
@@ -59,7 +61,7 @@
             let queue = try Kernel.Event.Queue()
             try queue.register(events: [
                 Kernel.Event.Queue.Event(
-                    id: Kernel.Event.ID(watched),
+                    id: Kernel.Event.id(descriptor: watched),
                     filter: .vnode,
                     flags: .add | .clear,
                     fflags: .write | .delete | .rename
@@ -73,14 +75,14 @@
             defer { _ = unsafe unlink(file) }
 
             var events = [Kernel.Event.Queue.Event](
-                repeating: Kernel.Event.Queue.Event(id: Kernel.Event.ID(0), filter: .read, flags: .none),
+                repeating: Kernel.Event.Queue.Event(id: Kernel.Event.ID(UInt(0)), filter: .read, flags: .none),
                 count: 4
             )
             let count = try queue.poll(into: &events, timeout: .seconds(2))
 
             #expect(count == 1)
             #expect(events[0].filter == .vnode)
-            #expect(events[0].id == Kernel.Event.ID(watched))
+            #expect(events[0].id == Kernel.Event.id(descriptor: watched))
             #expect(events[0].fflags.contains(.write))
             #expect(!events[0].fflags.contains(.delete))
         }

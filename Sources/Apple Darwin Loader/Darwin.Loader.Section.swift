@@ -105,56 +105,5 @@
             }
         }
 
-        extension Apple_Darwin::Darwin.Loader.Section {
-
-            @safe
-            public struct AllSectionsSequence: @unsafe Swift.Sequence {
-                let name: Name
-            }
-        }
-
-        extension Apple_Darwin::Darwin.Loader.Section.AllSectionsSequence {
-            public func makeIterator() -> Iterator {
-                Iterator(name: name, currentIndex: .zero)
-            }
-        }
-
-        extension Apple_Darwin::Darwin.Loader.Section.AllSectionsSequence {
-
-            @safe
-            public struct Iterator: @unsafe IteratorProtocol {
-                let name: Apple_Darwin::Darwin.Loader.Section.Name
-                var currentIndex: Apple_Darwin::Darwin.Loader.Image.Index
-            }
-        }
-
-        extension Apple_Darwin::Darwin.Loader.Section.AllSectionsSequence.Iterator {
-            public mutating func next() -> Apple_Darwin::Darwin.Loader.Section.Bounds? {
-                let end = Apple_Darwin::Darwin.Loader.Image.count.map(Ordinal.init)
-
-                while currentIndex < end {
-                    let index = currentIndex
-                    currentIndex += .one
-
-                    guard let header = Apple_Darwin::Darwin.Loader.Image.header(at: index) else {
-                        continue
-                    }
-
-                    guard !header.isInSharedCache else {
-                        continue
-                    }
-
-                    if let bounds = Apple_Darwin::Darwin.Loader.Section.data(
-                        for: name,
-                        in: header
-                    ) {
-                        return bounds
-                    }
-                }
-
-                return nil
-            }
-        }
-
     #endif
 #endif

@@ -7,24 +7,6 @@
 
     internal typealias CKevent = kevent
 
-    extension Apple_Darwin::Darwin.Kernel {
-
-        public enum Event: Sendable {}
-    }
-
-    extension Darwin.Kernel.Event {
-
-        public typealias ID = Tagged<Darwin.Kernel.Event, UInt>
-    }
-
-    extension Tagged where Tag == Darwin.Kernel.Event, Underlying == UInt {
-
-        @inlinable
-        public init(_ value: Int32) {
-            self.init(_unchecked: UInt(bitPattern: Int(value)))
-        }
-    }
-
     extension Darwin.Kernel.Event {
 
         @safe
@@ -49,12 +31,12 @@
         }
 
         public func wakeup() throws(Error) -> @Sendable () -> Void {
-            let wakeupEvent = Event(id: Darwin.Kernel.Event.ID(0), filter: .user, flags: .add | .clear)
+            let wakeupEvent = Event(id: Darwin.Kernel.Event.ID(_unchecked: 0), filter: .user, flags: .add | .clear)
             try self.register(events: [wakeupEvent])
 
             let rawFd = self.descriptor._rawValue
             return {
-                let trigger = Event(id: Darwin.Kernel.Event.ID(0), filter: .user, flags: .none, fflags: .trigger)
+                let trigger = Event(id: Darwin.Kernel.Event.ID(_unchecked: 0), filter: .user, flags: .none, fflags: .trigger)
                 do throws(Error) {
                     try Self.register(rawDescriptor: rawFd, events: [trigger])
                 } catch {
@@ -163,26 +145,26 @@
                 of: CKevent.self,
                 capacity: count
             ) { buffer throws(Darwin.Kernel.Event.Queue.Error) -> Int in
-                let result: Int32
-                if var ts = timespec(timeout) {
-                    result = unsafe _kevent(
-                        kq.descriptor._rawValue,
-                        nil,
-                        0,
-                        buffer.baseAddress,
-                        Int32(count),
-                        &ts
-                    )
-                } else {
-                    result = unsafe _kevent(
-                        kq.descriptor._rawValue,
-                        nil,
-                        0,
-                        buffer.baseAddress,
-                        Int32(count),
-                        nil
-                    )
-                }
+                let result: Int32 =
+                    if var ts = timespec(timeout) {
+                        unsafe _kevent(
+                            kq.descriptor._rawValue,
+                            nil,
+                            0,
+                            buffer.baseAddress,
+                            Int32(count),
+                            &ts
+                        )
+                    } else {
+                        unsafe _kevent(
+                            kq.descriptor._rawValue,
+                            nil,
+                            0,
+                            buffer.baseAddress,
+                            Int32(count),
+                            nil
+                        )
+                    }
                 guard result >= 0 else {
                     let code = Error::Error.Code.posix(errno)
                     if code.posix == EINTR { throw .interrupted }
@@ -208,26 +190,26 @@
                 of: CKevent.self,
                 capacity: count
             ) { buffer throws(Darwin.Kernel.Event.Queue.Error) -> Int in
-                let result: Int32
-                if var ts = timespec(timeout) {
-                    result = unsafe _kevent(
-                        kq.descriptor._rawValue,
-                        nil,
-                        0,
-                        buffer.baseAddress,
-                        Int32(count),
-                        &ts
-                    )
-                } else {
-                    result = unsafe _kevent(
-                        kq.descriptor._rawValue,
-                        nil,
-                        0,
-                        buffer.baseAddress,
-                        Int32(count),
-                        nil
-                    )
-                }
+                let result: Int32 =
+                    if var ts = timespec(timeout) {
+                        unsafe _kevent(
+                            kq.descriptor._rawValue,
+                            nil,
+                            0,
+                            buffer.baseAddress,
+                            Int32(count),
+                            &ts
+                        )
+                    } else {
+                        unsafe _kevent(
+                            kq.descriptor._rawValue,
+                            nil,
+                            0,
+                            buffer.baseAddress,
+                            Int32(count),
+                            nil
+                        )
+                    }
                 guard result >= 0 else {
                     let code = Error::Error.Code.posix(errno)
                     if code.posix == EINTR { throw .interrupted }

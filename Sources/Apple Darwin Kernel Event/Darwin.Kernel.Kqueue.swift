@@ -4,6 +4,7 @@ import ISO_9945
 
     extension Darwin.Kernel {
 
+        @available(*, deprecated, renamed: "Event.Queue")
         public typealias Kqueue = Event.Queue
     }
 

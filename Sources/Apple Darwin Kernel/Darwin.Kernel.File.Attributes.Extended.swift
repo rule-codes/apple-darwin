@@ -11,31 +11,6 @@
 
     extension Apple_Darwin::Darwin.Kernel.File.Attributes.Extended {
 
-        public struct Error: Swift::Error, Sendable {
-            public let code: Error::Error.Code
-
-            public init(code: Error::Error.Code) {
-                self.code = code
-            }
-        }
-    }
-
-    extension Apple_Darwin::Darwin.Kernel.File.Attributes.Extended.Error {
-
-        public static let notFound = Error(code: .posix(ENOATTR))
-
-        public static let noSpace = Error(code: .posix(ENOSPC))
-
-        public static let permissionDenied = Error(code: .posix(EACCES))
-
-        @usableFromInline
-        internal static func current() -> Self {
-            Self(code: .posix(errno))
-        }
-    }
-
-    extension Apple_Darwin::Darwin.Kernel.File.Attributes.Extended {
-
         @unsafe
         internal static func list(
             path: UnsafePointer<CChar>,
