@@ -1,6 +1,6 @@
 #if canImport(Darwin)
 
-    import Darwin_Kernel_System_Standard
+    import Apple_Darwin_Kernel_System
     import ISO_9945_Kernel_System
     import Testing
 

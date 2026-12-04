@@ -1,4 +1,4 @@
-import Darwin_Metadata_Standard
+import Apple_Darwin_Metadata
 import Testing
 
 enum `Darwin.Metadata.Attribute Tests` {}

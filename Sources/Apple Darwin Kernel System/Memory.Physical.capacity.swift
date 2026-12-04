@@ -1,7 +1,7 @@
 #if canImport(Darwin)
 
     public import Memory
-    internal import Darwin_Kernel_Standard
+    internal import Apple_Darwin_Kernel
 
     extension Memory.Physical {
 

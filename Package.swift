@@ -14,36 +14,32 @@ let package = Package(
     products: [
         .library(name: "Apple Darwin", targets: ["Apple Darwin"]),
         .library(
-            name: "Darwin Kernel Standard",
-            targets: ["Darwin Kernel Standard"]
+            name: "Apple Darwin Kernel",
+            targets: ["Apple Darwin Kernel"]
         ),
         .library(
-            name: "Darwin Kernel Event Standard",
-            targets: ["Darwin Kernel Event Standard"]
+            name: "Apple Darwin Kernel Event",
+            targets: ["Apple Darwin Kernel Event"]
         ),
         .library(
-            name: "Darwin Kernel System Standard",
-            targets: ["Darwin Kernel System Standard"]
+            name: "Apple Darwin Kernel System",
+            targets: ["Apple Darwin Kernel System"]
         ),
         .library(
-            name: "Darwin Kernel Time Standard",
-            targets: ["Darwin Kernel Time Standard"]
+            name: "Apple Darwin Kernel Time",
+            targets: ["Apple Darwin Kernel Time"]
         ),
         .library(
-            name: "Darwin Loader Standard",
-            targets: ["Darwin Loader Standard"]
+            name: "Apple Darwin Loader",
+            targets: ["Apple Darwin Loader"]
         ),
         .library(
-            name: "Darwin Memory Standard",
-            targets: ["Darwin Memory Standard"]
+            name: "Apple Darwin Memory",
+            targets: ["Apple Darwin Memory"]
         ),
         .library(
-            name: "Darwin Metadata Standard",
-            targets: ["Darwin Metadata Standard"]
-        ),
-        .library(
-            name: "Darwin Kernel Standard Test Support",
-            targets: ["Darwin Kernel Standard Test Support"]
+            name: "Apple Darwin Metadata",
+            targets: ["Apple Darwin Metadata"]
         ),
     ],
     traits: [
@@ -116,7 +112,7 @@ let package = Package(
         ),
 
         .target(
-            name: "Darwin Kernel Standard",
+            name: "Apple Darwin Kernel",
             dependencies: [
                 .product(name: "Standard Library Extensions Span", package: "standard-library-extensions"),
                 .target(name: "Apple Darwin"),
@@ -125,23 +121,24 @@ let package = Package(
                 .product(name: "Time", package: "time"),
                 .product(name: "Error", package: "error"),
                 .product(name: "ISO 9945 Kernel", package: "iso-9945"),
+                .product(name: "ISO 9945 Kernel File", package: "iso-9945"),
             ]
         ),
 
         .target(
-            name: "Darwin Kernel Event Standard",
+            name: "Apple Darwin Kernel Event",
             dependencies: [
                 .target(name: "Apple Darwin"),
-                .target(name: "Darwin Kernel Time Standard"),
+                .target(name: "Apple Darwin Kernel Time"),
                 .product(name: "Error", package: "error"),
                 .product(name: "ISO 9945 Kernel", package: "iso-9945"),
             ]
         ),
 
         .target(
-            name: "Darwin Kernel System Standard",
+            name: "Apple Darwin Kernel System",
             dependencies: [
-                .target(name: "Darwin Kernel Standard"),
+                .target(name: "Apple Darwin Kernel"),
                 .product(name: "CPU", package: "cpu"),
                 .product(name: "Memory", package: "memory"),
                 .product(name: "Cardinal", package: "cardinal"),
@@ -149,14 +146,14 @@ let package = Package(
         ),
 
         .target(
-            name: "Darwin Kernel Time Standard",
+            name: "Apple Darwin Kernel Time",
             dependencies: [
                 .target(name: "Apple Darwin")
             ]
         ),
 
         .target(
-            name: "Darwin Loader Standard",
+            name: "Apple Darwin Loader",
             dependencies: [
                 .target(name: "Apple Darwin"),
                 .target(name: "Darwin Kernel Shims"),
@@ -171,7 +168,7 @@ let package = Package(
         ),
 
         .target(
-            name: "Darwin Memory Standard",
+            name: "Apple Darwin Memory",
             dependencies: [
                 .target(name: "Apple Darwin"),
                 .target(name: "Darwin Memory Shims"),
@@ -179,53 +176,45 @@ let package = Package(
         ),
 
         .target(
-            name: "Darwin Metadata Standard",
+            name: "Apple Darwin Metadata",
             dependencies: [
                 .target(name: "Apple Darwin")
             ]
         ),
 
-        .target(
-            name: "Darwin Kernel Standard Test Support",
-            dependencies: [
-                .target(name: "Darwin Kernel Standard")
-            ],
-            path: "Tests/Support"
-        ),
-
         .testTarget(
-            name: "Darwin Kernel Standard Tests",
+            name: "Apple Darwin Kernel Tests",
             dependencies: [
-                .target(name: "Darwin Kernel Standard"),
+                .target(name: "Apple Darwin Kernel"),
                 .product(name: "Error", package: "error"),
             ]
         ),
         .testTarget(
-            name: "Darwin Kernel Event Standard Tests",
+            name: "Apple Darwin Kernel Event Tests",
             dependencies: [
-                .target(name: "Darwin Kernel Event Standard"),
+                .target(name: "Apple Darwin Kernel Event"),
                 .target(name: "Apple Darwin"),
                 .product(name: "ISO 9945 Kernel Test Support", package: "iso-9945"),
             ]
         ),
         .testTarget(
-            name: "Darwin Kernel System Standard Tests",
+            name: "Apple Darwin Kernel System Tests",
             dependencies: [
-                .target(name: "Darwin Kernel System Standard"),
+                .target(name: "Apple Darwin Kernel System"),
                 .product(name: "ISO 9945 Kernel System", package: "iso-9945"),
             ]
         ),
         .testTarget(
-            name: "Darwin Memory Standard Tests",
+            name: "Apple Darwin Memory Tests",
             dependencies: [
-                .target(name: "Darwin Memory Standard"),
+                .target(name: "Apple Darwin Memory"),
                 .target(name: "Apple Darwin"),
             ]
         ),
         .testTarget(
-            name: "Darwin Metadata Standard Tests",
+            name: "Apple Darwin Metadata Tests",
             dependencies: [
-                .target(name: "Darwin Metadata Standard")
+                .target(name: "Apple Darwin Metadata")
             ]
         ),
     ],

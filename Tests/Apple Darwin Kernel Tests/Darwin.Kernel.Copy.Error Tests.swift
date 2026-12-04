@@ -3,7 +3,7 @@
     import Error
     import Testing
 
-    @testable import Darwin_Kernel_Standard
+    @testable import Apple_Darwin_Kernel
 
     extension Darwin.Kernel.Copy.Error {
         @Suite

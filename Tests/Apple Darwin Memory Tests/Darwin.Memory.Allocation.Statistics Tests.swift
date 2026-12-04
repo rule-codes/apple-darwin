@@ -1,6 +1,6 @@
 #if canImport(Darwin)
 
-    import Darwin_Memory_Standard
+    import Apple_Darwin_Memory
     import Apple_Darwin
     import Testing
 

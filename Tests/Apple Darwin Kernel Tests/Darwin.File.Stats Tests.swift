@@ -3,7 +3,7 @@
     @_spi(Syscall) import ISO_9945
     import Testing
 
-    @testable import Darwin_Kernel_Standard
+    @testable import Apple_Darwin_Kernel
 
     extension Darwin.File.Stats {
         @Suite
