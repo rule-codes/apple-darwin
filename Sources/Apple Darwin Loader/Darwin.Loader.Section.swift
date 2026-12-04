@@ -81,6 +81,8 @@
                 )
 
                 let bounds = unsafe Bounds(
+                    // swift-linter:disable:next raw value access
+                    // REASON: a section's bounds start from the address of its image's Mach-O header, which the header's raw value is.
                     imageAddress: header.rawValue,
                     buffer: buffer
                 )

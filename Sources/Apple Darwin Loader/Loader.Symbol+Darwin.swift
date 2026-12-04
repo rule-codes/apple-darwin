@@ -12,6 +12,8 @@
             fileprivate var dlsymHandle: UnsafeMutableRawPointer? {
                 switch unsafe self {
                 case .handle(let h):
+                    // swift-linter:disable:next raw value access
+                    // REASON: dlsym takes the handle dlopen gave, which the library handle's raw value is; this is the C boundary.
                     return unsafe h.rawValue
 
                 case .default:

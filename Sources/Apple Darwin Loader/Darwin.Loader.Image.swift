@@ -22,7 +22,7 @@
             public static func header(at index: Index) -> Header? {
                 guard
                     let header = unsafe _dyld_get_image_header(
-                        UInt32(truncatingIfNeeded: index.underlying.rawValue)
+                        UInt32(index)
                     )
                 else {
                     return nil
@@ -31,12 +31,12 @@
             }
 
             public static func slide(at index: Index) -> Int {
-                _dyld_get_image_vmaddr_slide(UInt32(truncatingIfNeeded: index.underlying.rawValue))
+                _dyld_get_image_vmaddr_slide(UInt32(index))
             }
 
             @unsafe
             internal static func path(at index: Index) -> UnsafePointer<CChar>? {
-                unsafe _dyld_get_image_name(UInt32(truncatingIfNeeded: index.underlying.rawValue))
+                unsafe _dyld_get_image_name(UInt32(index))
             }
         }
 
@@ -48,7 +48,7 @@
             ) -> R? {
                 guard
                     let ptr = unsafe _dyld_get_image_name(
-                        UInt32(truncatingIfNeeded: index.underlying.rawValue)
+                        UInt32(index)
                     )
                 else {
                     return nil
@@ -69,7 +69,7 @@
             ) -> R? {
                 guard
                     let ptr = unsafe _dyld_get_image_name(
-                        UInt32(truncatingIfNeeded: index.underlying.rawValue)
+                        UInt32(index)
                     )
                 else {
                     return nil
