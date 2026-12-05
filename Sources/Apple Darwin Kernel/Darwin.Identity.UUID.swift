@@ -34,7 +34,7 @@
 
         public static func withUnparsedBytes<R: ~Copyable>(
             _ bytes: Bytes,
-            case letterCase: Case = .lowercased,
+            case letterCase: Case = .lower,
             _ body: (Swift::Span<CChar>) -> R
         ) -> R {
             var output = (
@@ -55,7 +55,7 @@
                     let outputPtr = unsafe outputBase.assumingMemoryBound(
                         to: CChar.self
                     )
-                    if letterCase == .uppercased {
+                    if letterCase == .upper {
                         unsafe swift_uuid_unparse_upper(
                             inputBase.assumingMemoryBound(to: UInt8.self),
                             outputPtr
@@ -80,7 +80,7 @@
 
         public static func withUnparsed<R: ~Copyable>(
             _ bytes: Bytes,
-            case letterCase: Case = .lowercased,
+            case letterCase: Case = .lower,
             _ body: (Swift::String) -> R
         ) -> R {
             var output = (
@@ -101,7 +101,7 @@
                     let outputPtr = unsafe outputBase.assumingMemoryBound(
                         to: CChar.self
                     )
-                    if letterCase == .uppercased {
+                    if letterCase == .upper {
                         unsafe swift_uuid_unparse_upper(
                             inputBase.assumingMemoryBound(to: UInt8.self),
                             outputPtr
@@ -124,7 +124,7 @@
             }
         }
 
-        public static func unparse(_ bytes: Bytes, case letterCase: Case = .lowercased) -> Swift::String {
+        public static func unparse(_ bytes: Bytes, case letterCase: Case = .lower) -> Swift::String {
             withUnparsed(bytes, case: letterCase) { str in
                 str
             }
@@ -133,27 +133,27 @@
 
     extension Apple_Darwin::Darwin.Identity.UUID {
 
-        @available(*, deprecated, message: "rewrite: withUnparsedBytes($0, case: $1 ? .uppercased : .lowercased, $2)")
+        @available(*, deprecated, message: "rewrite: withUnparsedBytes($0, case: $1 ? .upper : .lower, $2)")
         public static func withUnparsedBytes<R: ~Copyable>(
             _ bytes: Bytes,
             uppercase: Bool,
             _ body: (Swift::Span<CChar>) -> R
         ) -> R {
-            withUnparsedBytes(bytes, case: uppercase ? .uppercased : .lowercased, body)
+            withUnparsedBytes(bytes, case: uppercase ? .upper : .lower, body)
         }
 
-        @available(*, deprecated, message: "rewrite: withUnparsed($0, case: $1 ? .uppercased : .lowercased, $2)")
+        @available(*, deprecated, message: "rewrite: withUnparsed($0, case: $1 ? .upper : .lower, $2)")
         public static func withUnparsed<R: ~Copyable>(
             _ bytes: Bytes,
             uppercase: Bool,
             _ body: (Swift::String) -> R
         ) -> R {
-            withUnparsed(bytes, case: uppercase ? .uppercased : .lowercased, body)
+            withUnparsed(bytes, case: uppercase ? .upper : .lower, body)
         }
 
-        @available(*, deprecated, message: "rewrite: unparse($0, case: $1 ? .uppercased : .lowercased)")
+        @available(*, deprecated, message: "rewrite: unparse($0, case: $1 ? .upper : .lower)")
         public static func unparse(_ bytes: Bytes, uppercase: Bool) -> Swift::String {
-            unparse(bytes, case: uppercase ? .uppercased : .lowercased)
+            unparse(bytes, case: uppercase ? .upper : .lower)
         }
     }
 #endif

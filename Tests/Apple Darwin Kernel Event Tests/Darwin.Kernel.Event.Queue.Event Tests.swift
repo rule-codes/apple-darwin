@@ -26,7 +26,7 @@
             let pipe = try ISO.`9945`.Kernel.Pipe.pipe()
 
             let original = Kernel.Event.Queue.Event(
-                id: Kernel.Event.id(descriptor: pipe.read._rawValue),
+                id: Kernel.Event.ID.descriptor(pipe.read._rawValue),
                 filter: .read,
                 flags: .add | .enable,
                 fflags: .none,

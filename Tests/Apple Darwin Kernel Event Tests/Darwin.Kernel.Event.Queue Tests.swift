@@ -61,7 +61,7 @@
             let queue = try Kernel.Event.Queue()
             try queue.register(events: [
                 Kernel.Event.Queue.Event(
-                    id: Kernel.Event.id(descriptor: watched),
+                    id: Kernel.Event.ID.descriptor(watched),
                     filter: .vnode,
                     flags: .add | .clear,
                     fflags: .write | .delete | .rename
@@ -82,7 +82,7 @@
 
             #expect(count == 1)
             #expect(events[0].filter == .vnode)
-            #expect(events[0].id == Kernel.Event.id(descriptor: watched))
+            #expect(events[0].id == Kernel.Event.ID.descriptor(watched))
             #expect(events[0].fflags.contains(.write))
             #expect(!events[0].fflags.contains(.delete))
         }

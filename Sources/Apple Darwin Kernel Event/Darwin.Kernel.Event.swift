@@ -14,16 +14,22 @@
 
     extension Darwin.Kernel.Event {
 
-        /// The identifier of an event on the file descriptor `descriptor`: its bit pattern, as kqueue reads it.
+        @available(*, deprecated, renamed: "Darwin.Kernel.Event.ID.descriptor(_:)")
         @inlinable
         public static func id(descriptor: Int32) -> ID {
-            ID(_unchecked: UInt(bitPattern: Int(descriptor)))
+            .descriptor(descriptor)
         }
     }
 
     extension Tagged where Tag == Darwin.Kernel.Event, Underlying == UInt {
 
-        @available(*, deprecated, message: "rewrite: Darwin.Kernel.Event.id(descriptor: $0)")
+        /// The identifier of an event on the file descriptor `value`: its bit pattern, as kqueue reads it.
+        @inlinable
+        public static func descriptor(_ value: Int32) -> Self {
+            Self(_unchecked: UInt(bitPattern: Int(value)))
+        }
+
+        @available(*, deprecated, message: "rewrite: Darwin.Kernel.Event.ID.descriptor($0)")
         @_disfavoredOverload
         @inlinable
         public init(_ value: Int32) {

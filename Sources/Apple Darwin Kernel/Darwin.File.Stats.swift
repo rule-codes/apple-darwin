@@ -14,10 +14,10 @@
 
             public let base: ISO.`9945`.Kernel.File.Stats
 
-            public let birthtime: ISO.`9945`.Kernel.Time
+            public let birthtime: Time.Instant
 
             @inlinable
-            public init(base: ISO.`9945`.Kernel.File.Stats, birthtime: ISO.`9945`.Kernel.Time) {
+            public init(base: ISO.`9945`.Kernel.File.Stats, birthtime: Time.Instant) {
                 self.base = base
                 self.birthtime = birthtime
             }
@@ -51,13 +51,13 @@
         public var linkCount: ISO.`9945`.Kernel.Link.Count { base.linkCount }
 
         @inlinable
-        public var accessTime: ISO.`9945`.Kernel.Time { base.accessTime }
+        public var accessTime: Time.Instant { base.accessTime }
 
         @inlinable
-        public var modificationTime: ISO.`9945`.Kernel.Time { base.modificationTime }
+        public var modificationTime: Time.Instant { base.modificationTime }
 
         @inlinable
-        public var changeTime: ISO.`9945`.Kernel.Time { base.changeTime }
+        public var changeTime: Time.Instant { base.changeTime }
     }
 
     extension Apple_Darwin::Darwin.File.Stats {
