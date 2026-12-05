@@ -44,7 +44,7 @@
             try Self.register(self, events: events)
         }
 
-        public func poll(into events: inout [Event], timeout: Duration?) throws(Error) -> Int {
+        public func poll(into events: inout [Event], timeout: Swift.Duration?) throws(Error) -> Int {
             try Self.poll(self, into: &events, timeout: timeout)
         }
 
@@ -154,7 +154,7 @@
         package static func poll(
             _ kq: borrowing Darwin.Kernel.Event.Queue,
             into events: inout [Event],
-            timeout: Duration?
+            timeout: Swift.Duration?
         ) throws(Darwin.Kernel.Event.Queue.Error) -> Int {
             guard !events.isEmpty else { return 0 }
             let count = events.count
@@ -199,7 +199,7 @@
         package static func poll(
             _ kq: borrowing Darwin.Kernel.Event.Queue,
             into events: UnsafeMutableBufferPointer<Event>,
-            timeout: Duration?
+            timeout: Swift.Duration?
         ) throws(Darwin.Kernel.Event.Queue.Error) -> Int {
             guard !events.isEmpty else { return 0 }
             let count = events.count
