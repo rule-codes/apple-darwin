@@ -172,6 +172,7 @@ let package = Package(
             dependencies: [
                 .target(name: "Apple Darwin"),
                 .target(name: "Darwin Memory Shims"),
+                .product(name: "Cardinal", package: "cardinal"),
             ]
         ),
 
@@ -209,6 +210,7 @@ let package = Package(
             dependencies: [
                 .target(name: "Apple Darwin Memory"),
                 .target(name: "Apple Darwin"),
+                .product(name: "Cardinal", package: "cardinal"),
             ]
         ),
         .testTarget(
