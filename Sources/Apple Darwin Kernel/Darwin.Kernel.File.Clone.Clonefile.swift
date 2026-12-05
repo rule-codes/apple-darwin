@@ -1,0 +1,46 @@
+#if os(macOS) || os(iOS) || os(tvOS) || os(watchOS) || os(visionOS)
+
+    public import ISO_9945_Kernel_File
+    import ISO_9945
+    internal import Error
+    internal import Darwin
+
+    extension Darwin.Kernel.File.Clone {
+
+        public enum Clonefile {}
+    }
+
+    extension Darwin.Kernel.File.Clone.Clonefile {
+
+        public static func attempt(
+            source: borrowing Path.Borrowed,
+            destination: borrowing Path.Borrowed
+        ) throws(Darwin.Kernel.File.Clone.Error.Syscall) -> Bool {
+            try unsafe source.withUnsafePointer {
+                srcCString throws(Darwin.Kernel.File.Clone.Error.Syscall) in
+                try unsafe destination.withUnsafePointer {
+                    dstCString throws(Darwin.Kernel.File.Clone.Error.Syscall) in
+                    let result = unsafe Darwin.Kernel.File.Clone.exclusive(
+                        source: UnsafeRawPointer(srcCString).assumingMemoryBound(to: CChar.self),
+                        destination: UnsafeRawPointer(dstCString).assumingMemoryBound(to: CChar.self)
+                    )
+
+                    if result == 0 {
+                        return true
+                    }
+
+                    let err = errno
+                    if err == ENOTSUP {
+                        return false
+                    }
+
+                    throw Darwin.Kernel.File.Clone.Error.Syscall.platform(
+                        code: .posix(err),
+                        operation: .clonefile
+                    )
+                }
+            }
+        }
+    }
+
+#endif

@@ -1,0 +1,38 @@
+#if os(macOS) || os(iOS) || os(tvOS) || os(watchOS) || os(visionOS)
+
+    public import ISO_9945_Kernel_File
+    import ISO_9945
+    internal import Error
+    internal import Darwin
+
+    extension Darwin.Kernel.File.Clone {
+
+        public enum Metadata {}
+    }
+
+    extension Darwin.Kernel.File.Clone.Metadata {
+
+        public static func size(
+            at path: borrowing Path.Borrowed
+        ) throws(Darwin.Kernel.File.Clone.Error.Syscall) -> Int {
+            try unsafe path.withUnsafePointer {
+                cString throws(Darwin.Kernel.File.Clone.Error.Syscall) in
+                var statBuf = stat()
+                let result = unsafe stat(
+                    UnsafeRawPointer(cString).assumingMemoryBound(to: CChar.self),
+                    &statBuf
+                )
+
+                guard result == 0 else {
+                    throw Darwin.Kernel.File.Clone.Error.Syscall.platform(
+                        code: .posix(errno),
+                        operation: .stat
+                    )
+                }
+
+                return Int(statBuf.st_size)
+            }
+        }
+    }
+
+#endif

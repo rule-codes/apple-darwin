@@ -1,0 +1,17 @@
+#if os(macOS) || os(iOS) || os(tvOS) || os(watchOS) || os(visionOS)
+
+    extension Darwin.Kernel.File.Clone.Error {
+
+        public enum Operation: Swift::String, Sendable, Equatable {
+            case clonefile
+            case copyfile
+            case ficlone
+            case copyFileRange
+            case duplicateExtents
+            case statfs
+            case stat
+            case copy
+        }
+    }
+
+#endif
