@@ -1,7 +1,6 @@
 #if canImport(Darwin)
     public import Apple_Darwin
     @_spi(Syscall) public import ISO_9945
-    internal import ISO_9945_Kernel
     import ISO_9945_Kernel_File
     internal import Time
     internal import Darwin

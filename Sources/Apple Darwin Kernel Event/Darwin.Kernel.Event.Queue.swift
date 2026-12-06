@@ -2,7 +2,6 @@
     internal import Apple_Darwin_Kernel_Time
     package import Apple_Darwin
     @_spi(Syscall) public import ISO_9945
-    internal import ISO_9945_Kernel
     internal import Darwin
 
     internal typealias CKevent = kevent

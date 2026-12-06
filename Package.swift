@@ -120,7 +120,6 @@ let package = Package(
                 .product(name: "Random", package: "random"),
                 .product(name: "Time", package: "time"),
                 .product(name: "Error", package: "error"),
-                .product(name: "ISO 9945 Kernel", package: "iso-9945"),
                 .product(name: "ISO 9945 Kernel File", package: "iso-9945"),
             ]
         ),
@@ -131,7 +130,6 @@ let package = Package(
                 .target(name: "Apple Darwin"),
                 .target(name: "Apple Darwin Kernel Time"),
                 .product(name: "Error", package: "error"),
-                .product(name: "ISO 9945 Kernel", package: "iso-9945"),
             ]
         ),
 
