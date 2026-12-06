@@ -82,7 +82,7 @@
                 of: CKevent.self,
                 capacity: events.count
             ) { buffer throws(Darwin.Kernel.Event.Queue.Error) in
-                (0..<events.count).forEach { i in
+                for i in (0..<events.count) {
                     unsafe (buffer[i] = unsafe events[i].cValue)
                 }
                 let result = unsafe _kevent(
@@ -111,7 +111,7 @@
                 of: CKevent.self,
                 capacity: events.count
             ) { buffer throws(Darwin.Kernel.Event.Queue.Error) in
-                (0..<events.count).forEach { i in
+                for i in (0..<events.count) {
                     unsafe (buffer[i] = unsafe events[i].cValue)
                 }
                 let result = unsafe _kevent(
@@ -171,7 +171,7 @@
                     throw .kevent(code)
                 }
                 let eventCount = Int(result)
-                (0..<eventCount).forEach { i in
+                for i in (0..<eventCount) {
                     events[i] = unsafe Event(buffer[i])
                 }
                 return eventCount
@@ -216,7 +216,7 @@
                     throw .kevent(code)
                 }
                 let eventCount = Int(result)
-                (0..<eventCount).forEach { i in
+                for i in (0..<eventCount) {
                     unsafe (events[i] = unsafe Event(buffer[i]))
                 }
                 return eventCount

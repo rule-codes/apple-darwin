@@ -226,7 +226,7 @@
             var names: [Swift::String] = []
             var start = 0
 
-            (0..<count).forEach { i in
+            for i in (0..<count) {
                 if buffer[i] == 0 {
                     if i > start {
                         let slice = buffer[start..<i]
