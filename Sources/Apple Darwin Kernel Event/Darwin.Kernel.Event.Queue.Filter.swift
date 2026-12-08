@@ -23,6 +23,9 @@ import ISO_9945
         public static let user = Self(rawValue: Int16(EVFILT_USER))
 
         public static let vnode = Self(rawValue: Int16(EVFILT_VNODE))
+
+        /// Events on a process, keyed by its process id rather than a descriptor.
+        public static let process = Self(rawValue: Int16(EVFILT_PROC))
     }
 
 #endif
