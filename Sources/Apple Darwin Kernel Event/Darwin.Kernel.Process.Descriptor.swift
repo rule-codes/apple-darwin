@@ -5,13 +5,6 @@
 
     extension Darwin.Kernel.Process {
 
-        /// A descriptor that becomes readable once a process has exited: Darwin's counterpart of
-        /// Linux's process descriptor.
-        ///
-        /// It is a kqueue that holds one process filter for the exit of the process. A kqueue is
-        /// itself readable when it holds an event, so the descriptor can be waited on by any
-        /// readiness source, another kqueue included. Reading it is not needed; the exit status
-        /// is taken by waiting for the process as usual.
         public struct Descriptor: ~Copyable, Sendable {
 
             @_spi(Syscall)
@@ -27,10 +20,6 @@
 
     extension Darwin.Kernel.Process.Descriptor {
 
-        /// The descriptor for the exit of the process `pid`.
-        ///
-        /// A process that has already exited, and is not yet waited for, gives a descriptor that
-        /// is readable at once, as on Linux.
         public static func create(
             pid: ISO.`9945`.Kernel.Process.ID
         ) throws(Darwin.Kernel.Event.Queue.Error) -> Darwin.Kernel.Process.Descriptor {
@@ -45,7 +34,6 @@
             do throws(Darwin.Kernel.Event.Queue.Error) {
                 try Darwin.Kernel.Event.Queue.register(rawDescriptor: raw, events: [exit])
             } catch .kevent(let code) where code.posix == ESRCH {
-                // The process is gone already: make the queue readable with a user event.
                 let gone = Darwin.Kernel.Event.Queue.Event(
                     id: Darwin.Kernel.Event.ID(_unchecked: 0),
                     filter: .user,

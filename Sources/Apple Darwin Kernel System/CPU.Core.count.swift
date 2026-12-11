@@ -5,7 +5,6 @@
 
     extension CPU.Core {
 
-        /// The physical cores, `sysctl hw.physicalcpu`. A failed read reports one core.
         public static var count: Count {
             let value: Int32
             do throws(Darwin.Kernel.Sysctl.Error) {

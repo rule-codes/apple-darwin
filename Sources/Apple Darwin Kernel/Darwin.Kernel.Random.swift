@@ -20,12 +20,16 @@
         }
 
         @unsafe
+        // swift-linter:disable:next unsafe pointer in public signature
+        // REASON: arc4random_buf takes a raw pointer and a count; this overload is the C boundary the Span overload calls.
         public static func arc4random(_ buffer: UnsafeMutableRawBufferPointer) throws(Random.Error) {
             guard let base = buffer.baseAddress, buffer.count > 0 else { return }
             unsafe arc4random_buf(base, buffer.count)
         }
 
         @unsafe
+        // swift-linter:disable:next unsafe pointer in public signature
+        // REASON: arc4random_buf takes a raw pointer and a count; this overload is the C boundary the Span overload calls.
         public static func arc4random(
             _ buffer: UnsafeMutableBufferPointer<UInt8>
         ) throws(Random.Error) {

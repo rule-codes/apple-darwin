@@ -52,18 +52,18 @@
         @unsafe
         internal var cValue: kevent {
             var ev = unsafe kevent()
-            unsafe (ev.ident = id.underlying)
+            unsafe ev.ident = id.underlying
             // swift-linter:disable:next raw value access
             // REASON: the kernel's kevent struct holds the filter as its raw Int16 code; this is the C boundary.
-            unsafe (ev.filter = filter.rawValue)
+            unsafe ev.filter = filter.rawValue
             // swift-linter:disable:next raw value access
             // REASON: the kernel's kevent struct holds the flags as their raw UInt16 bits; this is the C boundary.
-            unsafe (ev.flags = flags.rawValue)
+            unsafe ev.flags = flags.rawValue
             // swift-linter:disable:next raw value access
             // REASON: the kernel's kevent struct holds the filter flags as their raw UInt32 bits; this is the C boundary.
-            unsafe (ev.fflags = fflags.rawValue)
-            unsafe (ev.data = filterData.underlying)
-            unsafe (ev.udata = UnsafeMutableRawPointer(data))
+            unsafe ev.fflags = fflags.rawValue
+            unsafe ev.data = filterData.underlying
+            unsafe ev.udata = UnsafeMutableRawPointer(data)
             return unsafe ev
         }
     }

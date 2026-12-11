@@ -23,7 +23,6 @@
 
     extension Tagged where Tag == Darwin.Kernel.Event, Underlying == UInt {
 
-        /// The identifier of an event on the file descriptor `value`: its bit pattern, as kqueue reads it.
         @inlinable
         public static func descriptor(_ value: Int32) -> Self {
             Self(_unchecked: UInt(bitPattern: Int(value)))

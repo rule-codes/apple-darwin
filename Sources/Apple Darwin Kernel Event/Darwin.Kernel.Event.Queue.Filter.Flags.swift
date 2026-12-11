@@ -48,7 +48,6 @@ import ISO_9945
 
     extension Darwin.Kernel.Event.Queue.Filter.Flags {
 
-        /// The process exited. A note of the process filter.
         public static let exit = Self(rawValue: UInt32(NOTE_EXIT))
     }
 

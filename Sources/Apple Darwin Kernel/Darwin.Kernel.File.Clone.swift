@@ -9,9 +9,6 @@
 
     extension Darwin.Kernel.File.Clone {
 
-        /// Clones `source` (following symlinks) to a new `destination`; returns
-        /// `clonefile`'s result and sets `errno`, failing with `EEXIST` for any
-        /// existing destination entry, a dangling symlink included.
         @unsafe
         internal static func exclusive(
             source: UnsafePointer<CChar>,

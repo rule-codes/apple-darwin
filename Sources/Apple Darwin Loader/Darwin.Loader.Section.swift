@@ -23,6 +23,8 @@
 
         extension Apple_Darwin::Darwin.Loader.Section {
 
+            // swift-linter:disable:next unsafe pointer in public signature
+            // REASON: getsectiondata returns a pointer into a mapped image; the closure borrows it for the call only.
             public static func withDataBytes<R: ~Copyable>(
                 for name: Name,
                 in header: Apple_Darwin::Darwin.Loader.Image.Header,

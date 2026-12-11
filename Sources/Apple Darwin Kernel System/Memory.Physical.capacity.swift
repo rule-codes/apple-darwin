@@ -5,7 +5,6 @@
 
     extension Memory.Physical {
 
-        /// The installed memory in bytes, `sysctl hw.memsize`. A failed read reports zero.
         public static var capacity: Memory.Capacity {
             let value: UInt64
             do throws(Darwin.Kernel.Sysctl.Error) {

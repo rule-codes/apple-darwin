@@ -28,6 +28,8 @@
         extension Loader.Symbol {
 
             @unsafe
+            // swift-linter:disable:next unsafe pointer in public signature
+            // REASON: dlsym returns the address of a symbol; an address is the point of the declaration.
             public static func lookup(
                 name: Swift::String,
                 in scope: Scope

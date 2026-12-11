@@ -4,7 +4,6 @@
 
     extension CPU.NUMA {
 
-        /// Darwin exposes no NUMA topology.
         public static var state: State { .unavailable }
     }
 

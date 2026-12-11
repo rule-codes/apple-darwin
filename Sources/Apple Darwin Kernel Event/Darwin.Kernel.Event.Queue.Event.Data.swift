@@ -9,18 +9,26 @@
 
     extension Darwin.Kernel.Event.Queue.Event.Data {
 
+        // swift-linter:disable:next unsafe pointer in public signature
+        // REASON: kevent's udata is an address the kernel returns unchanged; the value converts to and from a pointer at the C boundary.
         public init(_ pointer: UnsafeMutableRawPointer?) {
             self.init(_unchecked: UInt64(UInt(bitPattern: pointer)))
         }
 
+        // swift-linter:disable:next unsafe pointer in public signature
+        // REASON: kevent's udata is an address the kernel returns unchanged; the value converts to and from a pointer at the C boundary.
         public init(_ pointer: UnsafeRawPointer) {
             self.init(_unchecked: UInt64(UInt(bitPattern: pointer)))
         }
 
+        // swift-linter:disable:next unsafe pointer in public signature
+        // REASON: kevent's udata is an address the kernel returns unchanged; the value converts to and from a pointer at the C boundary.
         public init<T>(pointer: UnsafePointer<T>) {
             self.init(_unchecked: UInt64(UInt(bitPattern: pointer)))
         }
 
+        // swift-linter:disable:next unsafe pointer in public signature
+        // REASON: kevent's udata is an address the kernel returns unchanged; the value converts to and from a pointer at the C boundary.
         public init<T>(pointer: UnsafeMutablePointer<T>) {
             self.init(_unchecked: UInt64(UInt(bitPattern: pointer)))
         }

@@ -17,7 +17,10 @@
         static func spawn(sleeping seconds: String) throws -> pid_t {
             var pid: pid_t = 0
             let arguments: [UnsafeMutablePointer<CChar>?] = unsafe [strdup("/bin/sleep"), strdup(seconds), nil]
-            defer { unsafe free(arguments[0]); unsafe free(arguments[1]) }
+            defer {
+                unsafe free(arguments[0])
+                unsafe free(arguments[1])
+            }
             let result = unsafe posix_spawn(&pid, "/bin/sleep", nil, nil, arguments, environ)
             try #require(result == 0)
             return pid

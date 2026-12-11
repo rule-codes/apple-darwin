@@ -5,14 +5,10 @@
 
     extension Apple_Darwin::Darwin.Memory.Allocation {
 
-        /// A snapshot of the default malloc zone: what is in use at the moment of capture,
-        /// not running counts of allocations and deallocations.
         public struct Statistics: Sendable, Equatable {
 
-            /// The number of heap blocks in use.
             public let blocksInUse: Int
 
-            /// The number of bytes in use by those blocks.
             public let bytesInUse: Int
 
             public init(blocksInUse: Int = 0, bytesInUse: Int = 0) {

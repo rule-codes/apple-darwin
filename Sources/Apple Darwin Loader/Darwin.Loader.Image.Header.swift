@@ -13,12 +13,16 @@
                 // SAFETY: the address of a Mach-O header that dyld has mapped; the header is never
                 // written after the image is loaded, and the value itself is never mutated after init.
                 @unsafe
+                // swift-linter:disable:next unsafe pointer in public signature
+                // REASON: the header is an address dyld has mapped; no span covers it, since its extent is unknown until parsed.
                 nonisolated(unsafe) public let rawValue: UnsafeRawPointer
 
                 @unsafe
                 @inlinable
+                // swift-linter:disable:next unsafe pointer in public signature
+                // REASON: the header is an address dyld has mapped; no span covers it, since its extent is unknown until parsed.
                 public init(rawValue: UnsafeRawPointer) {
-                    unsafe (self.rawValue = rawValue)
+                    unsafe self.rawValue = rawValue
                 }
             }
         }
