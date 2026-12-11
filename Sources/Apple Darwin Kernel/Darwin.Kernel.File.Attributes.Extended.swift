@@ -2,11 +2,12 @@
 
     @_spi(Syscall) public import ISO_9945
     public import Apple_Darwin
+    public import String
     internal import Darwin
 
     extension Apple_Darwin::Darwin.Kernel.File.Attributes {
 
-        public enum Extended {}
+        @frozen public enum Extended {}
     }
 
     extension Apple_Darwin::Darwin.Kernel.File.Attributes.Extended {
@@ -299,6 +300,8 @@
             }
         }
 
+        // swift-linter:disable:next unsafe pointer in public signature
+        // REASON: the pointer is the system call's own argument; the Path.Borrowed forms in this file give the safe call.
         public static func set(
             name: Swift::String,
             value: UnsafeRawBufferPointer,
@@ -369,6 +372,8 @@
         }
 
         @unsafe
+        // swift-linter:disable:next unsafe pointer in public signature
+        // REASON: the pointer is the system call's own argument; the Path.Borrowed forms in this file give the safe call.
         public static func set(
             name: Swift::String,
             value: UnsafeRawBufferPointer,

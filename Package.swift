@@ -114,6 +114,7 @@ let package = Package(
         .target(
             name: "Apple Darwin Kernel",
             dependencies: [
+                .product(name: "String", package: "string"),
                 .product(name: "Standard Library Extensions Span", package: "standard-library-extensions"),
                 .target(name: "Apple Darwin"),
                 .target(name: "Darwin Kernel Shims"),
