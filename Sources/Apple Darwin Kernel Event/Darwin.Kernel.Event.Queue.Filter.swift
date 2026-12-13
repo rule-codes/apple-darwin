@@ -25,6 +25,8 @@ import ISO_9945
         public static let vnode = Self(rawValue: Int16(EVFILT_VNODE))
 
         public static let process = Self(rawValue: Int16(EVFILT_PROC))
+
+        public static let timer = Self(rawValue: Int16(EVFILT_TIMER))
     }
 
 #endif

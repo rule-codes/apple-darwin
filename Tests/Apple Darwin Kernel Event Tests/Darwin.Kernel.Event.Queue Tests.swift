@@ -86,6 +86,58 @@
             #expect(events[0].fflags.contains(.write))
             #expect(!events[0].fflags.contains(.delete))
         }
+
+        @Test
+        func `timer filter fires once after an interval on the continuous clock`() throws {
+            let queue = try Kernel.Event.Queue()
+            let id = Kernel.Event.ID(UInt(7))
+            try queue.register(events: [
+                Kernel.Event.Queue.Event(
+                    id: id,
+                    filter: .timer,
+                    flags: .add | .oneshot,
+                    fflags: .nanoseconds | .continuous | .critical,
+                    filterData: Kernel.Event.Queue.Filter.Data(20_000_000)
+                )
+            ])
+
+            var events = [Kernel.Event.Queue.Event](
+                repeating: Kernel.Event.Queue.Event(id: Kernel.Event.ID(UInt(0)), filter: .read, flags: .none),
+                count: 4
+            )
+            let count = try queue.poll(into: &events, timeout: .seconds(5))
+
+            #expect(count == 1)
+            #expect(events[0].filter == .timer)
+            #expect(events[0].id == id)
+            #expect(events[0].filterData == Kernel.Event.Queue.Filter.Data(1))
+        }
+
+        @Test
+        func `timer filter fires at an absolute time on the continuous clock`() throws {
+            let queue = try Kernel.Event.Queue()
+            let id = Kernel.Event.ID(UInt(8))
+            let deadline = mach_continuous_time()
+            try queue.register(events: [
+                Kernel.Event.Queue.Event(
+                    id: id,
+                    filter: .timer,
+                    flags: .add | .oneshot,
+                    fflags: .machTime | .absolute | .continuous,
+                    filterData: Kernel.Event.Queue.Filter.Data(Int(deadline))
+                )
+            ])
+
+            var events = [Kernel.Event.Queue.Event](
+                repeating: Kernel.Event.Queue.Event(id: Kernel.Event.ID(UInt(0)), filter: .read, flags: .none),
+                count: 4
+            )
+            let count = try queue.poll(into: &events, timeout: .seconds(5))
+
+            #expect(count == 1)
+            #expect(events[0].filter == .timer)
+            #expect(events[0].id == id)
+        }
     }
 
 #endif

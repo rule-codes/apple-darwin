@@ -51,4 +51,31 @@ import ISO_9945
         public static let exit = Self(rawValue: UInt32(NOTE_EXIT))
     }
 
+    extension Darwin.Kernel.Event.Queue.Filter.Flags {
+
+        public static let seconds = Self(rawValue: UInt32(NOTE_SECONDS))
+
+        public static let microseconds = Self(rawValue: UInt32(NOTE_USECONDS))
+
+        public static let nanoseconds = Self(rawValue: UInt32(NOTE_NSECONDS))
+
+        public static let machTime = Self(rawValue: UInt32(NOTE_MACHTIME))
+    }
+
+    extension Darwin.Kernel.Event.Queue.Filter.Flags {
+
+        public static let absolute = Self(rawValue: UInt32(NOTE_ABSOLUTE))
+
+        public static let continuous = Self(rawValue: UInt32(NOTE_MACH_CONTINUOUS_TIME))
+    }
+
+    extension Darwin.Kernel.Event.Queue.Filter.Flags {
+
+        public static let critical = Self(rawValue: UInt32(NOTE_CRITICAL))
+
+        public static let background = Self(rawValue: UInt32(NOTE_BACKGROUND))
+
+        public static let leeway = Self(rawValue: UInt32(NOTE_LEEWAY))
+    }
+
 #endif

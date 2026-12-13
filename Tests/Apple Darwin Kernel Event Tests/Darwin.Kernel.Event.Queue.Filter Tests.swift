@@ -48,6 +48,11 @@
         }
 
         @Test
+        func `timer filter rawValue matches EVFILT_TIMER`() {
+            #expect(Kernel.Event.Queue.Filter.timer.rawValue == Int16(EVFILT_TIMER))
+        }
+
+        @Test
         func `filter conforms to Equatable`() {
             let filter1 = Kernel.Event.Queue.Filter.read
             let filter2 = Kernel.Event.Queue.Filter.read

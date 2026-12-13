@@ -115,6 +115,21 @@
         }
     }
 
+    extension Kernel.Event.Queue.Filter.Flags.Test.Unit {
+        @Test
+        func `timer notes match their NOTE constants`() {
+            #expect(Kernel.Event.Queue.Filter.Flags.seconds.rawValue == UInt32(NOTE_SECONDS))
+            #expect(Kernel.Event.Queue.Filter.Flags.microseconds.rawValue == UInt32(NOTE_USECONDS))
+            #expect(Kernel.Event.Queue.Filter.Flags.nanoseconds.rawValue == UInt32(NOTE_NSECONDS))
+            #expect(Kernel.Event.Queue.Filter.Flags.machTime.rawValue == UInt32(NOTE_MACHTIME))
+            #expect(Kernel.Event.Queue.Filter.Flags.absolute.rawValue == UInt32(NOTE_ABSOLUTE))
+            #expect(Kernel.Event.Queue.Filter.Flags.continuous.rawValue == UInt32(NOTE_MACH_CONTINUOUS_TIME))
+            #expect(Kernel.Event.Queue.Filter.Flags.critical.rawValue == UInt32(NOTE_CRITICAL))
+            #expect(Kernel.Event.Queue.Filter.Flags.background.rawValue == UInt32(NOTE_BACKGROUND))
+            #expect(Kernel.Event.Queue.Filter.Flags.leeway.rawValue == UInt32(NOTE_LEEWAY))
+        }
+    }
+
     extension Kernel.Event.Queue.Filter.Flags.Test.EdgeCase {
         @Test
         func `combining same flag is idempotent`() {
