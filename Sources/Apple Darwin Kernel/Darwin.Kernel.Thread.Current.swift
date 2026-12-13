@@ -23,7 +23,7 @@
 
         public func name() throws(Apple_Darwin::Darwin.Kernel.Thread.Name.Error) -> Apple_Darwin::Darwin.Kernel.Thread.Name {
             var buffer = [CChar](repeating: 0, count: Int(MAXTHREADNAMESIZE))
-            let result = unsafe buffer.withUnsafeMutableBufferPointer { storage -> Int32 in
+            let result = buffer.withUnsafeMutableBufferPointer { storage -> Int32 in
                 guard let base = storage.baseAddress else { return EINVAL }
                 return unsafe pthread_getname_np(pthread_self(), base, storage.count)
             }
@@ -35,7 +35,7 @@
         }
 
         public func set(name: Apple_Darwin::Darwin.Kernel.Thread.Name) throws(Apple_Darwin::Darwin.Kernel.Thread.Name.Error) {
-            let result = unsafe name.withCString { unsafe pthread_setname_np($0) }
+            let result = name.withCString { unsafe pthread_setname_np($0) }
             guard result == 0 else {
                 throw Apple_Darwin::Darwin.Kernel.Thread.Name.Error(posixErrno: result == -1 ? errno : result)
             }
