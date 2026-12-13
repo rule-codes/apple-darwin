@@ -29,7 +29,7 @@
         public var description: Swift::String { rawValue }
 
         internal func withCString<Result>(_ body: (UnsafePointer<CChar>) -> Result) -> Result {
-            unsafe self.rawValue.withCString(body)
+            self.rawValue.withCString(body)
         }
     }
 
