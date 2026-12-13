@@ -15,9 +15,9 @@
         @unsafe
         internal static func list(
             path: UnsafePointer<CChar>,
-            followSymlinks: Bool = true
+            resolution: Resolution = .follow
         ) throws(Error) -> [Swift::String] {
-            let options: Int32 = followSymlinks ? 0 : XATTR_NOFOLLOW
+            let options: Int32 = resolution == .follow ? 0 : XATTR_NOFOLLOW
 
             let size = unsafe listxattr(path, nil, 0, options)
             guard size >= 0 else {
@@ -66,9 +66,9 @@
         internal static func get(
             name: UnsafePointer<CChar>,
             path: UnsafePointer<CChar>,
-            followSymlinks: Bool = true
+            resolution: Resolution = .follow
         ) throws(Error) -> [UInt8] {
-            let options: Int32 = followSymlinks ? 0 : XATTR_NOFOLLOW
+            let options: Int32 = resolution == .follow ? 0 : XATTR_NOFOLLOW
 
             let size = unsafe getxattr(path, name, nil, 0, 0, options)
             guard size >= 0 else {
@@ -120,9 +120,9 @@
             name: UnsafePointer<CChar>,
             value: UnsafeRawBufferPointer,
             path: UnsafePointer<CChar>,
-            followSymlinks: Bool = true
+            resolution: Resolution = .follow
         ) throws(Error) {
-            let options: Int32 = followSymlinks ? 0 : XATTR_NOFOLLOW
+            let options: Int32 = resolution == .follow ? 0 : XATTR_NOFOLLOW
 
             let result = unsafe setxattr(
                 path,
@@ -163,9 +163,9 @@
         internal static func remove(
             name: UnsafePointer<CChar>,
             path: UnsafePointer<CChar>,
-            followSymlinks: Bool = true
+            resolution: Resolution = .follow
         ) throws(Error) {
-            let options: Int32 = followSymlinks ? 0 : XATTR_NOFOLLOW
+            let options: Int32 = resolution == .follow ? 0 : XATTR_NOFOLLOW
 
             let result = unsafe removexattr(path, name, options)
             guard result == 0 else {
@@ -265,12 +265,12 @@
 
         public static func list(
             path: borrowing Path.Borrowed,
-            followSymlinks: Bool = true
+            resolution: Resolution = .follow
         ) throws(Error) -> [Swift::String] {
             try unsafe path.withUnsafePointer { pathPtr throws(Error) in
                 try unsafe list(
                     path: UnsafeRawPointer(pathPtr).assumingMemoryBound(to: CChar.self),
-                    followSymlinks: followSymlinks
+                    resolution: resolution
                 )
             }
         }
@@ -278,14 +278,14 @@
         public static func get(
             name: Swift::String,
             path: borrowing Path.Borrowed,
-            followSymlinks: Bool = true
+            resolution: Resolution = .follow
         ) throws(Error) -> [UInt8] {
             try unsafe withCName(name) { namePtr throws(Error) in
                 try unsafe path.withUnsafePointer { pathPtr throws(Error) in
                     try unsafe get(
                         name: namePtr,
                         path: UnsafeRawPointer(pathPtr).assumingMemoryBound(to: CChar.self),
-                        followSymlinks: followSymlinks
+                        resolution: resolution
                     )
                 }
             }
@@ -306,7 +306,7 @@
             name: Swift::String,
             value: UnsafeRawBufferPointer,
             path: borrowing Path.Borrowed,
-            followSymlinks: Bool = true
+            resolution: Resolution = .follow
         ) throws(Error) {
             try unsafe withCName(name) { namePtr throws(Error) in
                 try unsafe path.withUnsafePointer { pathPtr throws(Error) in
@@ -314,7 +314,7 @@
                         name: namePtr,
                         value: value,
                         path: UnsafeRawPointer(pathPtr).assumingMemoryBound(to: CChar.self),
-                        followSymlinks: followSymlinks
+                        resolution: resolution
                     )
                 }
             }
@@ -333,14 +333,14 @@
         public static func remove(
             name: Swift::String,
             path: borrowing Path.Borrowed,
-            followSymlinks: Bool = true
+            resolution: Resolution = .follow
         ) throws(Error) {
             try unsafe withCName(name) { namePtr throws(Error) in
                 try unsafe path.withUnsafePointer { pathPtr throws(Error) in
                     try unsafe remove(
                         name: namePtr,
                         path: UnsafeRawPointer(pathPtr).assumingMemoryBound(to: CChar.self),
-                        followSymlinks: followSymlinks
+                        resolution: resolution
                     )
                 }
             }

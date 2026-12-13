@@ -15,7 +15,7 @@
             try span.withUnsafeMutableBytes {
                 (buffer: UnsafeMutableRawBufferPointer) throws(Random.Error) in
 
-                try unsafe arc4random(buffer)
+                try unsafe Self.arc4random(buffer)
             }
         }
 
@@ -34,7 +34,7 @@
             _ buffer: UnsafeMutableBufferPointer<UInt8>
         ) throws(Random.Error) {
 
-            try unsafe arc4random(UnsafeMutableRawBufferPointer(buffer))
+            try unsafe Self.arc4random(UnsafeMutableRawBufferPointer(buffer))
         }
     }
 

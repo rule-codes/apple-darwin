@@ -14,7 +14,7 @@
 
     extension Darwin.Kernel.Process.Descriptor.Test {
 
-        static func spawn(sleeping seconds: String) throws -> pid_t {
+        static func spawn(sleeping seconds: String) -> pid_t? {
             var pid: pid_t = 0
             let arguments: [UnsafeMutablePointer<CChar>?] = unsafe [strdup("/bin/sleep"), strdup(seconds), nil]
             defer {
@@ -22,8 +22,7 @@
                 unsafe free(arguments[1])
             }
             let result = unsafe posix_spawn(&pid, "/bin/sleep", nil, nil, arguments, environ)
-            try #require(result == 0)
-            return pid
+            return result == 0 ? pid : nil
         }
 
         static func readable(_ descriptor: borrowing ISO.`9945`.Kernel.Descriptor, within milliseconds: Int32) -> Bool {
@@ -42,7 +41,7 @@
         @Test
         func `becomes readable when the process exits`() throws {
             typealias Test = Darwin.Kernel.Process.Descriptor.Test
-            let pid = try Test.spawn(sleeping: "0.2")
+            let pid = try #require(Test.spawn(sleeping: "0.2"))
             let process = try Darwin.Kernel.Process.Descriptor.create(pid: .init(pid))
             let early = Test.readable(process.descriptor, within: 0)
             let late = Test.readable(process.descriptor, within: 5_000)
@@ -54,7 +53,7 @@
         @Test
         func `is readable at once for a process that has already exited`() throws {
             typealias Test = Darwin.Kernel.Process.Descriptor.Test
-            let pid = try Test.spawn(sleeping: "0")
+            let pid = try #require(Test.spawn(sleeping: "0"))
             var info = unsafe siginfo_t()
             try #require(unsafe waitid(P_PID, id_t(pid), &info, WEXITED | WNOWAIT) == 0)
             let process = try Darwin.Kernel.Process.Descriptor.create(pid: .init(pid))

@@ -130,30 +130,4 @@
             }
         }
     }
-
-    extension Apple_Darwin::Darwin.Identity.UUID {
-
-        @available(*, deprecated, message: "rewrite: withUnparsedBytes($0, case: $1 ? .upper : .lower, $2)")
-        public static func withUnparsedBytes<R: ~Copyable>(
-            _ bytes: Bytes,
-            uppercase: Bool,
-            _ body: (Swift::Span<CChar>) -> R
-        ) -> R {
-            withUnparsedBytes(bytes, case: uppercase ? .upper : .lower, body)
-        }
-
-        @available(*, deprecated, message: "rewrite: withUnparsed($0, case: $1 ? .upper : .lower, $2)")
-        public static func withUnparsed<R: ~Copyable>(
-            _ bytes: Bytes,
-            uppercase: Bool,
-            _ body: (Swift::String) -> R
-        ) -> R {
-            withUnparsed(bytes, case: uppercase ? .upper : .lower, body)
-        }
-
-        @available(*, deprecated, message: "rewrite: unparse($0, case: $1 ? .upper : .lower)")
-        public static func unparse(_ bytes: Bytes, uppercase: Bool) -> Swift::String {
-            unparse(bytes, case: uppercase ? .upper : .lower)
-        }
-    }
 #endif

@@ -29,6 +29,8 @@
         public var description: Swift::String { rawValue }
 
         internal func withCString<Result>(_ body: (UnsafePointer<CChar>) -> Result) -> Result {
+            // swift-linter:disable:next chained rawvalue access
+            // REASON: Thread.Name is the wrapper; this accessor is where its String storage meets the C call.
             self.rawValue.withCString(body)
         }
     }
