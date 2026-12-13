@@ -35,7 +35,7 @@
         }
 
         public func set(name: Apple_Darwin::Darwin.Kernel.Thread.Name) throws(Apple_Darwin::Darwin.Kernel.Thread.Name.Error) {
-            let result = name.withCString { unsafe pthread_setname_np($0) }
+            let result = unsafe name.withCString { unsafe pthread_setname_np($0) }
             guard result == 0 else {
                 throw Apple_Darwin::Darwin.Kernel.Thread.Name.Error(posixErrno: result == -1 ? errno : result)
             }
