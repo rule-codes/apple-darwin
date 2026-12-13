@@ -1,7 +1,7 @@
 #if Loader
     #if canImport(Darwin)
 
-        public import Loader_Vocabulary
+        public import Loader
         internal import String
         internal import Darwin
         internal import Darwin_Kernel_Shims

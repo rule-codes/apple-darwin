@@ -2,7 +2,7 @@
     #if os(macOS) || os(iOS) || os(tvOS) || os(watchOS) || os(visionOS)
 
         public import Apple_Darwin
-        internal import Loader_Vocabulary
+        internal import Loader
         internal import Tagged
         internal import Cardinal
         internal import Ordinal

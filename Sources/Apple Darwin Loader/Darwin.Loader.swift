@@ -1,6 +1,6 @@
 #if Loader
     public import Apple_Darwin
-    import Loader_Vocabulary
+    import Loader
 
     extension Apple_Darwin::Darwin {
 

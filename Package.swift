@@ -52,7 +52,7 @@ let package = Package(
             branch: "main"
         ),
         .package(
-            url: "https://github.com/rule-codes/loader-vocabulary",
+            url: "https://github.com/rule-codes/loader",
             branch: "main"
         ),
         .package(
@@ -156,7 +156,7 @@ let package = Package(
             dependencies: [
                 .target(name: "Apple Darwin"),
                 .target(name: "Darwin Kernel Shims"),
-                .product(name: "Loader Vocabulary", package: "loader-vocabulary"),
+                .product(name: "Loader", package: "loader"),
                 .product(name: "String", package: "string"),
                 .product(name: "Tagged", package: "tagged"),
                 .product(name: "Cardinal", package: "cardinal"),
