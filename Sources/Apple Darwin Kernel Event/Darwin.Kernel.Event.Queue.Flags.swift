@@ -54,4 +54,9 @@ import ISO_9945
         public static let none = Self(rawValue: 0)
     }
 
+    extension Darwin.Kernel.Event.Queue.Flags {
+
+        internal var cValue: UInt16 { rawValue }
+    }
+
 #endif

@@ -23,8 +23,7 @@
 
         extension Apple_Darwin::Darwin.Loader.Section {
 
-            // swift-linter:disable:next unsafe pointer in public signature
-            // REASON: getsectiondata returns a pointer into a mapped image; the closure borrows it for the call only.
+            @unsafe
             public static func withDataBytes<R: ~Copyable>(
                 for name: Name,
                 in header: Apple_Darwin::Darwin.Loader.Image.Header,
@@ -83,9 +82,7 @@
                 )
 
                 let bounds = unsafe Bounds(
-                    // swift-linter:disable:next raw value access
-                    // REASON: a section's bounds start from the address of its image's Mach-O header, which the header's raw value is.
-                    imageAddress: header.rawValue,
+                    imageAddress: header.address,
                     buffer: buffer
                 )
 

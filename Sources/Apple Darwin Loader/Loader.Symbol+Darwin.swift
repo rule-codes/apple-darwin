@@ -12,9 +12,7 @@
             fileprivate var dlsymHandle: UnsafeMutableRawPointer? {
                 switch unsafe self {
                 case .handle(let h):
-                    // swift-linter:disable:next raw value access
-                    // REASON: dlsym takes the handle dlopen gave, which the library handle's raw value is; this is the C boundary.
-                    return unsafe h.rawValue
+                    return unsafe h.address
 
                 case .default:
                     return unsafe swift_RTLD_DEFAULT()
@@ -28,8 +26,6 @@
         extension Loader.Symbol {
 
             @unsafe
-            // swift-linter:disable:next unsafe pointer in public signature
-            // REASON: dlsym returns the address of a symbol; an address is the point of the declaration.
             public static func lookup(
                 name: Swift::String,
                 in scope: Scope

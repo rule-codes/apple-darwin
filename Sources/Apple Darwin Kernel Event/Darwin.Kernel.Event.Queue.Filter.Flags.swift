@@ -78,4 +78,9 @@ import ISO_9945
         public static let leeway = Self(rawValue: UInt32(NOTE_LEEWAY))
     }
 
+    extension Darwin.Kernel.Event.Queue.Filter.Flags {
+
+        internal var cValue: UInt32 { rawValue }
+    }
+
 #endif

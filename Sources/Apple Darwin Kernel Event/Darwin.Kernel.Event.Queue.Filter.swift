@@ -29,4 +29,9 @@ import ISO_9945
         public static let timer = Self(rawValue: Int16(EVFILT_TIMER))
     }
 
+    extension Darwin.Kernel.Event.Queue.Filter {
+
+        internal var cValue: Int16 { rawValue }
+    }
+
 #endif
