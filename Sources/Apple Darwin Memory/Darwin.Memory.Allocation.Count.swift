@@ -6,12 +6,15 @@
 
     extension Apple_Darwin::Darwin.Memory.Allocation {
 
-        public struct Count: Sendable, Equatable {
+        @frozen public struct Count: Sendable, Equatable {
 
             public let calls: Cardinal
 
-            public init(calls: Cardinal = .zero) {
+            public let bytes: Cardinal
+
+            public init(calls: Cardinal = .zero, bytes: Cardinal = .zero) {
                 self.calls = calls
+                self.bytes = bytes
             }
         }
     }
@@ -19,8 +22,8 @@
     extension Apple_Darwin::Darwin.Memory.Allocation.Count {
 
         public static func capture() -> Self {
-            darwin_allocation_count_start()
-            return Self(calls: Cardinal(UInt(bitPattern: darwin_allocation_count_read())))
+            let process = darwin_allocation_count_read()
+            return Self(calls: Cardinal(UInt(process.calls)), bytes: Cardinal(UInt(process.bytes)))
         }
 
         public static func measure<Failure: Swift.Error>(
@@ -29,7 +32,10 @@
             let before = capture()
             try body()
             let after = capture()
-            return Self(calls: after.calls.subtract.saturating(before.calls))
+            return Self(
+                calls: after.calls.subtract.saturating(before.calls),
+                bytes: after.bytes.subtract.saturating(before.bytes)
+            )
         }
     }
 

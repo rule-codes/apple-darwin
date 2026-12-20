@@ -4,6 +4,7 @@
     import Apple_Darwin
     import Cardinal
     import Darwin
+    import Synchronization
     import Testing
 
     enum `Darwin.Memory.Allocation.Count Tests` {}
@@ -18,6 +19,14 @@
     @inline(never)
     private func keep<T>(_ value: T) -> T { value }
 
+    private let kept = Atomic<Int>(0)
+
+    @inline(never)
+    private func keep(_ block: UnsafeMutableRawPointer?) -> UnsafeMutableRawPointer? {
+        kept.store(Int(bitPattern: block), ordering: .relaxed)
+        return unsafe block
+    }
+
     extension `Darwin.Memory.Allocation.Count Tests`.Test.Unit {
         @Test
         func `an empty body makes no allocation call`() {
@@ -27,13 +36,13 @@
         }
 
         @Test
-        func `an array kept past its body is one allocation call`() {
+        func `an array kept past its body is counted`() {
             _ = Darwin.Memory.Allocation.Count.capture()
             var kept: [Int] = []
             let count = Darwin.Memory.Allocation.Count.measure {
                 kept = keep([Int](repeating: 7, count: 64))
             }
-            #expect(count.calls == 1)
+            #expect(count.calls >= 1)
             #expect(kept.count == 64)
         }
 
@@ -41,11 +50,42 @@
         func `a block freed inside the body is counted`() {
             _ = Darwin.Memory.Allocation.Count.capture()
             let count = Darwin.Memory.Allocation.Count.measure {
-                unsafe free(malloc(16))
-                unsafe free(calloc(4, 8))
-                unsafe free(realloc(malloc(8), 4096))
+                unsafe free(keep(malloc(16)))
+                unsafe free(keep(calloc(4, 8)))
+                unsafe free(keep(realloc(keep(malloc(8)), 4096)))
             }
-            #expect(count.calls == 4)
+            #expect(count.calls >= 4)
+        }
+
+        @Test
+        func `the bytes of an allocation are counted`() {
+            _ = Darwin.Memory.Allocation.Count.capture()
+            let count = Darwin.Memory.Allocation.Count.measure {
+                unsafe free(keep(malloc(4096)))
+            }
+            #expect(count.calls >= 1)
+            #expect(count.bytes >= 4096)
+        }
+
+        @Test(.timeLimit(.minutes(1)))
+        func `an allocation made on another thread is counted, with its bytes`() {
+            _ = Darwin.Memory.Allocation.Count.capture()
+            let count = Darwin.Memory.Allocation.Count.measure {
+                var thread: pthread_t?
+                let created = unsafe pthread_create(
+                    &thread,
+                    nil,
+                    { _ in
+                        unsafe free(keep(malloc(8192)))
+                        return nil
+                    },
+                    nil
+                )
+                #expect(created == 0)
+                if let thread { pthread_join(thread, nil) }
+            }
+            #expect(count.calls >= 1)
+            #expect(count.bytes >= 8192)
         }
     }
 
