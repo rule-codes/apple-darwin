@@ -82,7 +82,7 @@
                     nil
                 )
                 #expect(created == 0)
-                if let thread { _ = unsafe pthread_join(thread, nil) }
+                if let thread = unsafe thread { _ = unsafe pthread_join(thread, nil) }
             }
             #expect(count.calls >= 1)
             #expect(count.bytes >= 8192)
