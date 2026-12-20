@@ -1,8 +1,7 @@
 #if canImport(Darwin)
 
-    public import ISO_9945
+    @_spi(Syscall) public import ISO_9945
     internal import Error
-    public import ISO_9945_Kernel_File
     internal import Darwin
 
     extension ISO.`9945`.Kernel.File.Flush {
