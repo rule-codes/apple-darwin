@@ -13,7 +13,7 @@
     }
 
     extension Apple.Darwin.File.Stats.Test.`Edge Case` {
-        @Test
+        @Test(.timeLimit(.minutes(1)))
         func `a descriptor whose device number is negative stats without trapping`() throws {
             let raw = socket(AF_UNIX, SOCK_STREAM, 0)
             try #require(raw >= 0)

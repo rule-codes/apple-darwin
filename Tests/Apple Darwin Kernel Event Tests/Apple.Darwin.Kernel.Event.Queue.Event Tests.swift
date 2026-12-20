@@ -20,7 +20,7 @@
 
     extension Kernel.Event.Queue.Event.Test.Unit {
 
-        @Test
+        @Test(.timeLimit(.minutes(1)))
         func `event roundtrips through C conversion`() throws {
 
             let pipe = try ISO.`9945`.Kernel.Pipe.pipe()

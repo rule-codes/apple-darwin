@@ -28,7 +28,7 @@
 
     extension Kernel.Event.Queue.Test.Unit {
 
-        @Test
+        @Test(.timeLimit(.minutes(1)))
         func `create returns valid kqueue descriptor`() throws {
             let kq = try Kernel.Event.Queue.create()
             defer { Kernel.Event.Queue.Test.closeNoThrow(kq) }
@@ -45,7 +45,7 @@
 
     extension Kernel.Event.Queue.Test.Integration {
 
-        @Test
+        @Test(.timeLimit(.minutes(1)))
         func `vnode filter reports a write when a file appears in a watched directory`() throws {
             var template = Array("/tmp/vnode-XXXXXX".utf8CString)
             let made = template.withUnsafeMutableBufferPointer { buffer in
