@@ -46,6 +46,7 @@ let package = Package(
         .trait(name: "Loader", description: "Dynamic library loader (dyld/dlopen)")
     ],
     dependencies: [
+        .package(url: "https://github.com/rule-codes/apple", branch: "main"),
         .package(url: "https://github.com/rule-codes/standard-library-extensions", branch: "main"),
         .package(
             url: "https://github.com/rule-codes/time",
@@ -98,7 +99,8 @@ let package = Package(
         .target(
             name: "Apple Darwin",
             dependencies: [
-                .product(name: "ISO 9945", package: "iso-9945")
+                .product(name: "Apple", package: "apple"),
+                .product(name: "ISO 9945", package: "iso-9945"),
             ]
         ),
 
@@ -156,13 +158,13 @@ let package = Package(
             dependencies: [
                 .target(name: "Apple Darwin"),
                 .target(name: "Darwin Kernel Shims"),
-                .product(name: "Loader", package: "loader"),
-                .product(name: "String", package: "string"),
-                .product(name: "Tagged", package: "tagged"),
-                .product(name: "Cardinal", package: "cardinal"),
-                .product(name: "Ordinal", package: "ordinal"),
-                .product(name: "ISO 9945", package: "iso-9945"),
-                .product(name: "ISO 9945 Loader", package: "iso-9945"),
+                .product(name: "Loader", package: "loader", condition: .when(traits: ["Loader"])),
+                .product(name: "String", package: "string", condition: .when(traits: ["Loader"])),
+                .product(name: "Tagged", package: "tagged", condition: .when(traits: ["Loader"])),
+                .product(name: "Cardinal", package: "cardinal", condition: .when(traits: ["Loader"])),
+                .product(name: "Ordinal", package: "ordinal", condition: .when(traits: ["Loader"])),
+                .product(name: "ISO 9945", package: "iso-9945", condition: .when(traits: ["Loader"])),
+                .product(name: "ISO 9945 Loader", package: "iso-9945", condition: .when(traits: ["Loader"])),
             ]
         ),
 

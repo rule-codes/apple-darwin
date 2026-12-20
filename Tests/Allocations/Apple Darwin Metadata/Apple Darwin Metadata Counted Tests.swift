@@ -7,11 +7,11 @@
     extension Allocations {
         @Test
         func `Extended attribute names`() {
-            let attribute = Darwin.Metadata.Attribute.kMDItemTitle
-            Self.record("Apple_Darwin::Darwin.Metadata.Attribute.Extended.init(_:)", expected: 1) {
-                Benchmark.consume(Darwin.Metadata.Attribute.Extended(attribute))
+            let attribute = Apple.Darwin.Metadata.Attribute.kMDItemTitle
+            Self.record("Apple.Darwin.Metadata.Attribute.Extended.init(_:)", expected: 1) {
+                Benchmark.consume(Apple.Darwin.Metadata.Attribute.Extended(attribute))
             }
-            Self.record("Apple_Darwin::Darwin.Metadata.Attribute.extended", expected: 1) {
+            Self.record("Apple.Darwin.Metadata.Attribute.extended", expected: 1) {
                 Benchmark.consume(attribute.extended)
             }
         }

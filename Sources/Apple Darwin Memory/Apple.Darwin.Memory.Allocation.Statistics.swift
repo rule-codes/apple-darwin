@@ -1,0 +1,34 @@
+#if os(macOS) || os(iOS) || os(tvOS) || os(watchOS) || os(visionOS)
+
+    public import Apple_Darwin
+    import Darwin_Memory_Shims
+
+    extension Apple.Darwin.Memory.Allocation {
+
+        public struct Statistics: Sendable, Equatable {
+
+            public let blocksInUse: Int
+
+            public let bytesInUse: Int
+
+            public init(blocksInUse: Int = 0, bytesInUse: Int = 0) {
+                self.blocksInUse = blocksInUse
+                self.bytesInUse = bytesInUse
+            }
+        }
+    }
+
+    extension Apple.Darwin.Memory.Allocation.Statistics {
+
+        public static func capture() -> Self {
+            var stats = malloc_statistics_t()
+            unsafe darwin_malloc_zone_statistics(&stats)
+
+            return Self(
+                blocksInUse: Int(stats.blocks_in_use),
+                bytesInUse: Int(stats.size_in_use)
+            )
+        }
+    }
+
+#endif
