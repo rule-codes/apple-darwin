@@ -1,8 +1,8 @@
 #if os(macOS) || os(iOS) || os(tvOS) || os(watchOS) || os(visionOS)
 
-    extension Apple_Darwin.Darwin.Kernel {
+    extension Apple.Darwin.Kernel {
 
-        public enum File: Sendable {}
+        public enum Copy: Sendable {}
     }
 
 #endif
