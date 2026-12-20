@@ -86,12 +86,13 @@ let package = Package(
         ),
         .package(
             url: "https://github.com/rule-codes/memory",
-            branch: "main"
+            branch: "main",
+            traits: ["Map"]
         ),
         .package(
             url: "https://github.com/rule-codes/iso-9945",
             branch: "main",
-            traits: ["File", .trait(name: "Loader", condition: .when(traits: ["Loader"]))]
+            traits: ["File", "Socket", .trait(name: "Loader", condition: .when(traits: ["Loader"]))]
         ),
     ],
     targets: [
@@ -124,6 +125,9 @@ let package = Package(
                 .product(name: "Time", package: "time"),
                 .product(name: "Error", package: "error"),
                 .product(name: "ISO 9945 Kernel File", package: "iso-9945"),
+                .product(name: "ISO 9945 Kernel Memory", package: "iso-9945"),
+                .product(name: "ISO 9945 Kernel Socket", package: "iso-9945"),
+                .product(name: "Memory", package: "memory"),
             ]
         ),
 
