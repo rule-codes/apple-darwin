@@ -105,7 +105,7 @@
 
         static func temporary() throws -> Swift::String {
             var template = Array("/tmp/metadata-XXXXXX".utf8CString)
-            let fd = unsafe template.withUnsafeMutableBufferPointer { unsafe mkstemp($0.baseAddress!) }
+            let fd = template.withUnsafeMutableBufferPointer { unsafe mkstemp($0.baseAddress!) }
             try #require(fd >= 0)
             close(fd)
             return template.withUnsafeBufferPointer { unsafe Swift::String(cString: $0.baseAddress!) }
