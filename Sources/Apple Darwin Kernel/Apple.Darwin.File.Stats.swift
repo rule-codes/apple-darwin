@@ -2,6 +2,7 @@
     public import Apple_Darwin
     @_spi(Syscall) public import ISO_9945
     import ISO_9945_Kernel_File
+    internal import String
     internal import Time
     internal import Darwin
 

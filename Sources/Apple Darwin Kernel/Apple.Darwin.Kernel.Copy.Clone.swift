@@ -2,6 +2,7 @@
 
     public import ISO_9945_Kernel_File
     import ISO_9945
+    public import String
     internal import Darwin
 
     extension Apple.Darwin.Kernel.Copy {
