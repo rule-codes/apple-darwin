@@ -1,34 +1,35 @@
 public import Apple_Darwin
+public import Plist
 
 extension Apple.Darwin.Metadata {
 
-    public struct Attribute: Sendable, Hashable {
+    public struct Attribute<Value: Plist.Serializable>: Sendable, Hashable {
 
         public let name: Swift::String
 
-        public let kind: Kind
-
-        public init(name: Swift::String, kind: Kind) {
+        public init(name: Swift::String) {
             self.name = name
-            self.kind = kind
         }
     }
 }
 
 extension Apple.Darwin.Metadata.Attribute {
 
-    public var extended: Extended {
-        Extended(self)
+    public var extended: Apple.Darwin.Metadata.Extended {
+        Apple.Darwin.Metadata.Extended(self)
     }
 }
 
-extension Apple.Darwin.Metadata.Attribute {
+extension Apple.Darwin.Metadata.Attribute where Value == Swift::String {
 
-    public static let kMDItemTitle = Self(name: "kMDItemTitle", kind: .string)
+    public static var kMDItemTitle: Self { Self(name: "kMDItemTitle") }
 
-    public static let kMDItemAuthors = Self(name: "kMDItemAuthors", kind: .array(.string))
+    public static var kMDItemDescription: Self { Self(name: "kMDItemDescription") }
+}
 
-    public static let kMDItemRecipients = Self(name: "kMDItemRecipients", kind: .array(.string))
+extension Apple.Darwin.Metadata.Attribute where Value == [Swift::String] {
 
-    public static let kMDItemDescription = Self(name: "kMDItemDescription", kind: .string)
+    public static var kMDItemAuthors: Self { Self(name: "kMDItemAuthors") }
+
+    public static var kMDItemRecipients: Self { Self(name: "kMDItemRecipients") }
 }

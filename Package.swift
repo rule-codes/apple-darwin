@@ -85,6 +85,10 @@ let package = Package(
             branch: "main"
         ),
         .package(
+            url: "https://github.com/rule-codes/plist",
+            branch: "main"
+        ),
+        .package(
             url: "https://github.com/rule-codes/memory",
             branch: "main",
             traits: ["Map"]
@@ -184,7 +188,11 @@ let package = Package(
         .target(
             name: "Apple Darwin Metadata",
             dependencies: [
-                .target(name: "Apple Darwin")
+                .target(name: "Apple Darwin"),
+                .target(name: "Apple Darwin Kernel"),
+                .product(name: "ISO 9945", package: "iso-9945"),
+                .product(name: "Plist", package: "plist"),
+                .product(name: "String", package: "string"),
             ]
         ),
 
@@ -221,7 +229,11 @@ let package = Package(
         .testTarget(
             name: "Apple Darwin Metadata Tests",
             dependencies: [
-                .target(name: "Apple Darwin Metadata")
+                .target(name: "Apple Darwin Metadata"),
+                .target(name: "Apple Darwin Kernel"),
+                .product(name: "ISO 9945", package: "iso-9945"),
+                .product(name: "Plist", package: "plist"),
+                .product(name: "String", package: "string"),
             ]
         ),
     ],
