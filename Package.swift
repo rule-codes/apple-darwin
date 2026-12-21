@@ -48,6 +48,7 @@ let package = Package(
     dependencies: [
         .package(url: "https://github.com/rule-codes/apple", branch: "main"),
         .package(url: "https://github.com/rule-codes/standard-library-extensions", branch: "main"),
+        .package(url: "https://github.com/rule-codes/clock", branch: "main"),
         .package(
             url: "https://github.com/rule-codes/time",
             branch: "main"
@@ -125,6 +126,7 @@ let package = Package(
                 .product(name: "Standard Library Extensions Span", package: "standard-library-extensions"),
                 .target(name: "Apple Darwin"),
                 .target(name: "Darwin Kernel Shims"),
+                .product(name: "Clock", package: "clock"),
                 .product(name: "Random", package: "random"),
                 .product(name: "Time", package: "time"),
                 .product(name: "Error", package: "error"),
@@ -200,6 +202,7 @@ let package = Package(
             name: "Apple Darwin Kernel Tests",
             dependencies: [
                 .target(name: "Apple Darwin Kernel"),
+                .product(name: "Clock", package: "clock"),
                 .product(name: "Error", package: "error"),
             ]
         ),
