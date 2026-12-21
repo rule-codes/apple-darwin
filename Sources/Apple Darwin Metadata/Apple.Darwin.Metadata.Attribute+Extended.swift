@@ -3,7 +3,7 @@
     @_spi(Syscall) public import ISO_9945
     public import Apple_Darwin
     public import Apple_Darwin_Kernel
-    public import Plist
+    internal import Plist
     public import String
 
     extension Apple.Darwin.Metadata.Attribute {
@@ -15,17 +15,21 @@
         ) throws(Apple.Darwin.Metadata.Error) {
             let bytes = Plist.Binary.serialize(Value.serialize(value))
             let name = extended.name
-            do {
-                try bytes.withUnsafeBytes { buffer throws(Apple.Darwin.Kernel.File.Attributes.Extended.Error) in
+            let failure = bytes.withUnsafeBytes { buffer -> Apple.Darwin.Kernel.File.Attributes.Extended.Error? in
+                do throws(Apple.Darwin.Kernel.File.Attributes.Extended.Error) {
                     try unsafe Apple.Darwin.Kernel.File.Attributes.Extended.set(
                         name: name,
                         value: buffer,
                         path: path,
                         resolution: resolution
                     )
+                    return nil
+                } catch {
+                    return error
                 }
-            } catch {
-                throw .extended(error)
+            }
+            if let failure {
+                throw .extended(failure)
             }
         }
 
@@ -74,16 +78,20 @@
         ) throws(Apple.Darwin.Metadata.Error) {
             let bytes = Plist.Binary.serialize(Value.serialize(value))
             let name = extended.name
-            do {
-                try bytes.withUnsafeBytes { buffer throws(Apple.Darwin.Kernel.File.Attributes.Extended.Error) in
+            let failure = bytes.withUnsafeBytes { buffer -> Apple.Darwin.Kernel.File.Attributes.Extended.Error? in
+                do throws(Apple.Darwin.Kernel.File.Attributes.Extended.Error) {
                     try unsafe Apple.Darwin.Kernel.File.Attributes.Extended.set(
                         name: name,
                         value: buffer,
                         descriptor
                     )
+                    return nil
+                } catch {
+                    return error
                 }
-            } catch {
-                throw .extended(error)
+            }
+            if let failure {
+                throw .extended(failure)
             }
         }
 
