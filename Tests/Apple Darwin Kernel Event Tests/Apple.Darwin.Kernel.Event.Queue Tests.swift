@@ -1,4 +1,5 @@
 #if canImport(Darwin)
+    import Cardinal
     import Darwin
     import Testing
 

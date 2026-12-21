@@ -78,6 +78,10 @@ let package = Package(
             branch: "main"
         ),
         .package(
+            url: "https://github.com/rule-codes/difference",
+            branch: "main"
+        ),
+        .package(
             url: "https://github.com/rule-codes/ordinal",
             branch: "main"
         ),
@@ -142,6 +146,7 @@ let package = Package(
             dependencies: [
                 .target(name: "Apple Darwin"),
                 .target(name: "Apple Darwin Kernel Time"),
+                .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Error", package: "error"),
             ]
         ),
@@ -172,6 +177,7 @@ let package = Package(
                 .product(name: "String", package: "string", condition: .when(traits: ["Loader"])),
                 .product(name: "Tagged", package: "tagged", condition: .when(traits: ["Loader"])),
                 .product(name: "Cardinal", package: "cardinal", condition: .when(traits: ["Loader"])),
+                .product(name: "Difference", package: "difference", condition: .when(traits: ["Loader"])),
                 .product(name: "Ordinal", package: "ordinal", condition: .when(traits: ["Loader"])),
                 .product(name: "ISO 9945", package: "iso-9945", condition: .when(traits: ["Loader"])),
                 .product(name: "ISO 9945 Loader", package: "iso-9945", condition: .when(traits: ["Loader"])),
@@ -211,6 +217,7 @@ let package = Package(
             dependencies: [
                 .target(name: "Apple Darwin Kernel Event"),
                 .target(name: "Apple Darwin"),
+                .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "ISO 9945 Kernel Test Support", package: "iso-9945"),
             ]
         ),

@@ -2,6 +2,7 @@
 
     import Apple_Darwin_Memory
     import Apple_Darwin
+    import Cardinal
     import Testing
 
     enum `Apple.Darwin.Memory.Allocation.Statistics Tests` {}
