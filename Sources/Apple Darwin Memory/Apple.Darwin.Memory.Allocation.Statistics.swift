@@ -1,17 +1,18 @@
 #if os(macOS) || os(iOS) || os(tvOS) || os(watchOS) || os(visionOS)
 
     public import Apple_Darwin
+    public import Cardinal
     import Darwin_Memory_Shims
 
     extension Apple.Darwin.Memory.Allocation {
 
         public struct Statistics: Sendable, Equatable {
 
-            public let blocksInUse: Int
+            public let blocksInUse: Cardinal
 
-            public let bytesInUse: Int
+            public let bytesInUse: Cardinal
 
-            public init(blocksInUse: Int = 0, bytesInUse: Int = 0) {
+            public init(blocksInUse: Cardinal = .zero, bytesInUse: Cardinal = .zero) {
                 self.blocksInUse = blocksInUse
                 self.bytesInUse = bytesInUse
             }
@@ -25,8 +26,8 @@
             unsafe darwin_malloc_zone_statistics(&stats)
 
             return Self(
-                blocksInUse: Int(stats.blocks_in_use),
-                bytesInUse: Int(stats.size_in_use)
+                blocksInUse: Cardinal(UInt(stats.blocks_in_use)),
+                bytesInUse: Cardinal(UInt(stats.size_in_use))
             )
         }
     }

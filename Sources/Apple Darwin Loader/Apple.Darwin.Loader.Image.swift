@@ -2,6 +2,7 @@
     #if os(macOS) || os(iOS) || os(tvOS) || os(watchOS) || os(visionOS)
 
         public import Apple_Darwin
+        public import Difference
         public import Tagged
         import Cardinal
         import Ordinal
@@ -30,8 +31,8 @@
                 return unsafe Header(rawValue: UnsafeRawPointer(header))
             }
 
-            public static func slide(at index: Index) -> Int {
-                _dyld_get_image_vmaddr_slide(UInt32(index))
+            public static func slide(at index: Index) -> Difference {
+                Difference(exactly: _dyld_get_image_vmaddr_slide(UInt32(index)))
             }
 
             @unsafe
