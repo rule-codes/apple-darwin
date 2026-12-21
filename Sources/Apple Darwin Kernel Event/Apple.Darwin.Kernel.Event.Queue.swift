@@ -1,6 +1,7 @@
 #if os(macOS) || os(iOS) || os(tvOS) || os(watchOS) || os(visionOS)
     internal import Apple_Darwin_Kernel_Time
     package import Apple_Darwin
+    public import Cardinal
     @_spi(Syscall) public import ISO_9945
     internal import Darwin
 
@@ -25,8 +26,8 @@
             try Self.register(self, events: events)
         }
 
-        public func poll(into events: inout [Event], timeout: Swift.Duration?) throws(Error) -> Int {
-            try Self.poll(self, into: &events, timeout: timeout)
+        public func poll(into events: inout [Event], timeout: Swift.Duration?) throws(Error) -> Cardinal {
+            Cardinal(UInt(try Self.poll(self, into: &events, timeout: timeout)))
         }
 
         public func wakeup() throws(Error) -> @Sendable () -> Void {
