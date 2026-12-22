@@ -109,8 +109,7 @@ let package = Package(
         .target(
             name: "Apple Darwin",
             dependencies: [
-                .product(name: "Apple", package: "apple"),
-                .product(name: "ISO 9945", package: "iso-9945"),
+                .product(name: "Apple", package: "apple")
             ]
         ),
 
@@ -134,6 +133,7 @@ let package = Package(
                 .product(name: "Random", package: "random"),
                 .product(name: "Time", package: "time"),
                 .product(name: "Error", package: "error"),
+                .product(name: "ISO 9945", package: "iso-9945"),
                 .product(name: "ISO 9945 Kernel File", package: "iso-9945"),
                 .product(name: "ISO 9945 Kernel Socket", package: "iso-9945"),
                 .product(name: "Memory", package: "memory"),
@@ -147,6 +147,7 @@ let package = Package(
                 .target(name: "Apple Darwin Kernel Time"),
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Error", package: "error"),
+                .product(name: "ISO 9945", package: "iso-9945"),
             ]
         ),
 
@@ -208,6 +209,7 @@ let package = Package(
                 .target(name: "Apple Darwin Kernel"),
                 .product(name: "Clock", package: "clock"),
                 .product(name: "Error", package: "error"),
+                .product(name: "ISO 9945", package: "iso-9945"),
             ]
         ),
         .testTarget(
@@ -216,6 +218,8 @@ let package = Package(
                 .target(name: "Apple Darwin Kernel Event"),
                 .target(name: "Apple Darwin"),
                 .product(name: "Cardinal", package: "cardinal"),
+                .product(name: "ISO 9945", package: "iso-9945"),
+                .product(name: "ISO 9945 Kernel File", package: "iso-9945"),
             ]
         ),
         .testTarget(
