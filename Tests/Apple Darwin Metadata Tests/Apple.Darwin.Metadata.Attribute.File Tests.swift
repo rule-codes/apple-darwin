@@ -86,11 +86,11 @@
             try Path.scope(path) { (p: borrowing Path.Borrowed) throws(Apple.Darwin.Metadata.Error) in
                 try Apple.Darwin.Metadata.Attribute.kMDItemTitle.write("Title", path: p)
                 let authors = Apple.Darwin.Metadata.Attribute<[Swift::String]>(name: "kMDItemTitle")
-                #expect { () throws(Apple.Darwin.Metadata.Error) in
-                    try authors.read(path: p)
-                } throws: { error in
-                    guard case Apple.Darwin.Metadata.Error.plist = error else { return false }
-                    return true
+                do throws(Apple.Darwin.Metadata.Error) {
+                    _ = try authors.read(path: p)
+                    Issue.record("a string was read as a list")
+                } catch {
+                    guard case .plist = error else { throw error }
                 }
             }
         }
