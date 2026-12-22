@@ -105,6 +105,32 @@
         }
 
         @Test
+        func `a text the system wrote is written back as the same bytes`() throws {
+            let path = try Self.temporary()
+            defer { _ = unsafe unlink(path) }
+
+            try (URL(fileURLWithPath: path) as NSURL).setResourceValue(true, forKey: .isExcludedFromBackupKey)
+
+            let excluded = Apple.Darwin.Metadata.Attribute<Swift::String>(name: "com_apple_backup_excludeItem")
+            let name = excluded.extended.name
+            let system = try Path.scope(path) { (p: borrowing Path.Borrowed) throws(Apple.Darwin.Kernel.File.Attributes.Extended.Error) in
+                try Apple.Darwin.Kernel.File.Attributes.Extended.get(name: name, path: p)
+            }
+
+            try Path.scope(path) { (p: borrowing Path.Borrowed) throws(Apple.Darwin.Metadata.Error) in
+                let value = try excluded.read(path: p)
+                #expect(value == "com.apple.backupd")
+                try excluded.remove(path: p)
+                try excluded.write(value, path: p)
+            }
+
+            let written = try Path.scope(path) { (p: borrowing Path.Borrowed) throws(Apple.Darwin.Kernel.File.Attributes.Extended.Error) in
+                try Apple.Darwin.Kernel.File.Attributes.Extended.get(name: name, path: p)
+            }
+            #expect(written == system)
+        }
+
+        @Test
         func `a value of another kind is a typed error`() throws {
             let path = try Self.temporary()
             defer { _ = unsafe unlink(path) }
