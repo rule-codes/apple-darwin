@@ -79,6 +79,32 @@
         }
 
         @Test
+        func `a list the system wrote reads as texts and is written back as the same bytes`() throws {
+            let path = try Self.temporary()
+            defer { _ = unsafe unlink(path) }
+
+            try (URL(fileURLWithPath: path) as NSURL).setResourceValue(["Ada", "Bo"], forKey: .tagNamesKey)
+
+            let tags = Apple.Darwin.Metadata.Attribute<[Swift::String]>(name: "_kMDItemUserTags")
+            let name = tags.extended.name
+            let system = try Path.scope(path) { (p: borrowing Path.Borrowed) throws(Apple.Darwin.Kernel.File.Attributes.Extended.Error) in
+                try Apple.Darwin.Kernel.File.Attributes.Extended.get(name: name, path: p)
+            }
+
+            try Path.scope(path) { (p: borrowing Path.Borrowed) throws(Apple.Darwin.Metadata.Error) in
+                let value = try tags.read(path: p)
+                #expect(value.count == 2)
+                try tags.remove(path: p)
+                try tags.write(value, path: p)
+            }
+
+            let written = try Path.scope(path) { (p: borrowing Path.Borrowed) throws(Apple.Darwin.Kernel.File.Attributes.Extended.Error) in
+                try Apple.Darwin.Kernel.File.Attributes.Extended.get(name: name, path: p)
+            }
+            #expect(written == system)
+        }
+
+        @Test
         func `a value of another kind is a typed error`() throws {
             let path = try Self.temporary()
             defer { _ = unsafe unlink(path) }
