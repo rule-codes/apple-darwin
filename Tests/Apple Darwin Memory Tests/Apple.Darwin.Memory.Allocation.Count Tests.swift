@@ -47,6 +47,39 @@
             }
             #expect(count.calls == 4)
         }
+
+        @Test
+        func `the bytes of an allocation are counted`() {
+            var kept: [UInt8] = []
+            let count = Apple.Darwin.Memory.Allocation.Count.measure {
+                kept = keep([UInt8](repeating: 7, count: 4096))
+            }
+            #expect(count.calls == 1)
+            #expect(count.bytes >= 4096)
+            #expect(kept.count == 4096)
+        }
+
+        @Test(.timeLimit(.minutes(1)))
+        func `an allocation on another thread is in capture and not in measure`() {
+            let before = Apple.Darwin.Memory.Allocation.Count.capture()
+            var thread: pthread_t?
+            let created = unsafe pthread_create(
+                &thread,
+                nil,
+                { _ in
+                    unsafe free(keep(malloc(1 << 20)))
+                    return nil
+                },
+                nil
+            )
+            #expect(created == 0)
+            let measured = Apple.Darwin.Memory.Allocation.Count.measure {
+                if let thread = unsafe thread { _ = unsafe pthread_join(thread, nil) }
+            }
+            let after = Apple.Darwin.Memory.Allocation.Count.capture()
+            #expect(after.bytes.subtract.saturating(before.bytes) >= 1_048_576 as Cardinal)
+            #expect(measured.bytes < 1_048_576 as Cardinal)
+        }
     }
 
 #endif
