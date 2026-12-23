@@ -57,6 +57,7 @@ let package = Package(
             url: "https://github.com/rule-codes/loader",
             branch: "main"
         ),
+        .package(url: "https://github.com/rule-codes/path", branch: "main"),
         .package(
             url: "https://github.com/rule-codes/string",
             branch: "main"
@@ -210,6 +211,7 @@ let package = Package(
                 .product(name: "Clock", package: "clock"),
                 .product(name: "Error", package: "error"),
                 .product(name: "ISO 9945", package: "iso-9945"),
+                .product(name: "Path", package: "path"),
             ]
         ),
         .testTarget(
