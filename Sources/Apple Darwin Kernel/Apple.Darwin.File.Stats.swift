@@ -62,9 +62,7 @@
 
     extension Apple.Darwin.File.Stats {
 
-        public typealias Error = ISO.`9945`.Kernel.File.Stats.Error
-
-        public static func get(path: borrowing Path) throws(Error) -> Self {
+        public static func get(path: borrowing Path) throws(ISO.`9945`.Kernel.File.Stats.Error) -> Self {
             let cPath = unsafe UnsafeRawPointer(path.view.pointer).assumingMemoryBound(
                 to: CChar.self
             )
@@ -72,15 +70,15 @@
         }
 
         @unsafe
-        internal static func get(path: UnsafePointer<CChar>) throws(Error) -> Self {
+        internal static func get(path: UnsafePointer<CChar>) throws(ISO.`9945`.Kernel.File.Stats.Error) -> Self {
             var sb = PlatformStat()
             guard unsafe stat(path, &sb) == 0 else {
-                throw Error(_posixErrno: errno)
+                throw ISO.`9945`.Kernel.File.Stats.Error(_posixErrno: errno)
             }
             return Self(_from: sb)
         }
 
-        public static func lget(path: borrowing Path) throws(Error) -> Self {
+        public static func lget(path: borrowing Path) throws(ISO.`9945`.Kernel.File.Stats.Error) -> Self {
             let cPath = unsafe UnsafeRawPointer(path.view.pointer).assumingMemoryBound(
                 to: CChar.self
             )
@@ -88,25 +86,25 @@
         }
 
         @unsafe
-        internal static func lget(path: UnsafePointer<CChar>) throws(Error) -> Self {
+        internal static func lget(path: UnsafePointer<CChar>) throws(ISO.`9945`.Kernel.File.Stats.Error) -> Self {
             var sb = PlatformStat()
             guard unsafe lstat(path, &sb) == 0 else {
-                throw Error(_posixErrno: errno)
+                throw ISO.`9945`.Kernel.File.Stats.Error(_posixErrno: errno)
             }
             return Self(_from: sb)
         }
 
-        internal static func get(fd: Int32) throws(Error) -> Self {
+        internal static func get(fd: Int32) throws(ISO.`9945`.Kernel.File.Stats.Error) -> Self {
             var sb = PlatformStat()
             guard unsafe fstat(fd, &sb) == 0 else {
-                throw Error(_posixErrno: errno)
+                throw ISO.`9945`.Kernel.File.Stats.Error(_posixErrno: errno)
             }
             return Self(_from: sb)
         }
 
         public static func get(
             _ descriptor: borrowing ISO.`9945`.Kernel.Descriptor
-        ) throws(Error) -> Self {
+        ) throws(ISO.`9945`.Kernel.File.Stats.Error) -> Self {
             try get(fd: descriptor._rawValue)
         }
     }
