@@ -13,7 +13,7 @@
         public init(of process: ISO.`9945`.Kernel.Process.ID) throws(Error::Error) {
             let id = Int32(process)
             let stride = MemoryLayout<proc_fdinfo>.stride
-            let room = unsafe proc_pidinfo(id, PROC_PIDLISTFDS, 0, nil, 0)
+            let room = proc_pidinfo(id, PROC_PIDLISTFDS, 0, nil, 0)
             guard room > 0 else { throw Error::Error(code: .posix(errno)) }
             let entries = UnsafeMutableRawBufferPointer.allocate(
                 byteCount: Int(room),
