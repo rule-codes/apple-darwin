@@ -11,7 +11,7 @@
         public func write(
             _ value: Value,
             path: borrowing Path.Borrowed,
-            resolution: Apple.Darwin.Kernel.File.Attributes.Extended.Resolution = .follow
+            resolution: Apple.Darwin.Kernel.File.Resolution = .follow
         ) throws(Apple.Darwin.Metadata.Error) {
             let bytes = Plist.Binary.serialize(Value.serialize(value))
             let name = extended.name
@@ -35,7 +35,7 @@
 
         public func read(
             path: borrowing Path.Borrowed,
-            resolution: Apple.Darwin.Kernel.File.Attributes.Extended.Resolution = .follow
+            resolution: Apple.Darwin.Kernel.File.Resolution = .follow
         ) throws(Apple.Darwin.Metadata.Error) -> Value {
             let bytes: [UInt8]
             do {
@@ -56,7 +56,7 @@
 
         public func remove(
             path: borrowing Path.Borrowed,
-            resolution: Apple.Darwin.Kernel.File.Attributes.Extended.Resolution = .follow
+            resolution: Apple.Darwin.Kernel.File.Resolution = .follow
         ) throws(Apple.Darwin.Metadata.Error) {
             do {
                 try Apple.Darwin.Kernel.File.Attributes.Extended.remove(

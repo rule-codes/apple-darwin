@@ -15,7 +15,7 @@
         @unsafe
         internal static func list(
             path: UnsafePointer<CChar>,
-            resolution: Resolution = .follow
+            resolution: Apple.Darwin.Kernel.File.Resolution = .follow
         ) throws(Error) -> [Swift::String] {
             let options: Int32 = resolution == .follow ? 0 : XATTR_NOFOLLOW
 
@@ -66,7 +66,7 @@
         internal static func get(
             name: UnsafePointer<CChar>,
             path: UnsafePointer<CChar>,
-            resolution: Resolution = .follow
+            resolution: Apple.Darwin.Kernel.File.Resolution = .follow
         ) throws(Error) -> [UInt8] {
             let options: Int32 = resolution == .follow ? 0 : XATTR_NOFOLLOW
 
@@ -120,7 +120,7 @@
             name: UnsafePointer<CChar>,
             value: UnsafeRawBufferPointer,
             path: UnsafePointer<CChar>,
-            resolution: Resolution = .follow
+            resolution: Apple.Darwin.Kernel.File.Resolution = .follow
         ) throws(Error) {
             let options: Int32 = resolution == .follow ? 0 : XATTR_NOFOLLOW
 
@@ -163,7 +163,7 @@
         internal static func remove(
             name: UnsafePointer<CChar>,
             path: UnsafePointer<CChar>,
-            resolution: Resolution = .follow
+            resolution: Apple.Darwin.Kernel.File.Resolution = .follow
         ) throws(Error) {
             let options: Int32 = resolution == .follow ? 0 : XATTR_NOFOLLOW
 
@@ -238,7 +238,7 @@
 
         public static func list(
             path: borrowing Path.Borrowed,
-            resolution: Resolution = .follow
+            resolution: Apple.Darwin.Kernel.File.Resolution = .follow
         ) throws(Error) -> [Swift::String] {
             try unsafe path.withUnsafePointer { pathPtr throws(Error) in
                 try unsafe list(
@@ -251,7 +251,7 @@
         public static func get(
             name: Swift::String,
             path: borrowing Path.Borrowed,
-            resolution: Resolution = .follow
+            resolution: Apple.Darwin.Kernel.File.Resolution = .follow
         ) throws(Error) -> [UInt8] {
             try name.withCString { namePtr throws(Error) in
                 try unsafe path.withUnsafePointer { pathPtr throws(Error) in
@@ -278,7 +278,7 @@
             name: Swift::String,
             value: UnsafeRawBufferPointer,
             path: borrowing Path.Borrowed,
-            resolution: Resolution = .follow
+            resolution: Apple.Darwin.Kernel.File.Resolution = .follow
         ) throws(Error) {
             try name.withCString { namePtr throws(Error) in
                 try unsafe path.withUnsafePointer { pathPtr throws(Error) in
@@ -305,7 +305,7 @@
         public static func remove(
             name: Swift::String,
             path: borrowing Path.Borrowed,
-            resolution: Resolution = .follow
+            resolution: Apple.Darwin.Kernel.File.Resolution = .follow
         ) throws(Error) {
             try name.withCString { namePtr throws(Error) in
                 try unsafe path.withUnsafePointer { pathPtr throws(Error) in
