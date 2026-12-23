@@ -52,6 +52,8 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 
 - `Apple.Darwin.File` (enum)
 - `Apple.Darwin.Kernel.Thread` (enum)
+- `Apple.Darwin.Mount` (struct)
+- `Apple.Darwin.Mount.Options` (struct)
 
 ### Apple_Darwin_Loader
 
