@@ -22,6 +22,10 @@ let package = Package(
             targets: ["Apple Darwin Kernel Event"]
         ),
         .library(
+            name: "Apple Darwin Kernel Process",
+            targets: ["Apple Darwin Kernel Process"]
+        ),
+        .library(
             name: "Apple Darwin Kernel System",
             targets: ["Apple Darwin Kernel System"]
         ),
@@ -57,6 +61,7 @@ let package = Package(
             url: "https://github.com/rule-codes/loader",
             branch: "main"
         ),
+        .package(url: "https://github.com/rule-codes/path", branch: "main"),
         .package(
             url: "https://github.com/rule-codes/string",
             branch: "main"
@@ -152,6 +157,16 @@ let package = Package(
         ),
 
         .target(
+            name: "Apple Darwin Kernel Process",
+            dependencies: [
+                .target(name: "Apple Darwin"),
+                .product(name: "Cardinal", package: "cardinal"),
+                .product(name: "Error", package: "error"),
+                .product(name: "ISO 9945", package: "iso-9945"),
+            ]
+        ),
+
+        .target(
             name: "Apple Darwin Kernel System",
             dependencies: [
                 .target(name: "Apple Darwin Kernel"),
@@ -211,6 +226,7 @@ let package = Package(
                 .product(name: "Clock", package: "clock"),
                 .product(name: "Error", package: "error"),
                 .product(name: "ISO 9945", package: "iso-9945"),
+                .product(name: "Path", package: "path"),
             ]
         ),
         .testTarget(
@@ -221,6 +237,13 @@ let package = Package(
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "ISO 9945", package: "iso-9945"),
                 .product(name: "ISO 9945 Kernel File", package: "iso-9945"),
+            ]
+        ),
+        .testTarget(
+            name: "Apple Darwin Kernel Process Tests",
+            dependencies: [
+                .target(name: "Apple Darwin Kernel Process"),
+                .product(name: "ISO 9945 Kernel Process", package: "iso-9945"),
             ]
         ),
         .testTarget(
