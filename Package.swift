@@ -108,6 +108,7 @@ let package = Package(
             branch: "main",
             traits: ["File", "Socket", .trait(name: "Loader", condition: .when(traits: ["Loader"]))]
         ),
+        .package(url: "https://github.com/rule-codes/product", branch: "main", traits: ["Macro"]),
     ],
     targets: [
 
@@ -142,6 +143,7 @@ let package = Package(
                 .product(name: "ISO 9945 Kernel File", package: "iso-9945"),
                 .product(name: "ISO 9945 Kernel Socket", package: "iso-9945"),
                 .product(name: "Memory", package: "memory"),
+                .product(name: "Product Macro", package: "product"),
             ]
         ),
 
@@ -153,6 +155,7 @@ let package = Package(
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Error", package: "error"),
                 .product(name: "ISO 9945", package: "iso-9945"),
+                .product(name: "Product Macro", package: "product"),
             ]
         ),
 

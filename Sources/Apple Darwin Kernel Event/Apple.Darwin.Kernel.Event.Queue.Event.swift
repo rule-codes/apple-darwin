@@ -2,9 +2,11 @@
 
     public import ISO_9945
     internal import Darwin
+    import Product_Macro
 
     extension Apple.Darwin.Kernel.Event.Queue {
 
+        @Memberwise
         public struct Event: Sendable, Equatable, Hashable, BitwiseCopyable {
 
             public var id: Apple.Darwin.Kernel.Event.ID
@@ -13,27 +15,11 @@
 
             public var flags: Flags
 
-            public var fflags: Filter.Flags
+            public var fflags: Filter.Flags = .none
 
-            public var filterData: Filter.Data
+            public var filterData: Filter.Data = .zero
 
-            public var data: Data
-
-            public init(
-                id: Apple.Darwin.Kernel.Event.ID,
-                filter: Filter,
-                flags: Flags,
-                fflags: Filter.Flags = .none,
-                filterData: Filter.Data = .zero,
-                data: Data = .zero
-            ) {
-                self.id = id
-                self.filter = filter
-                self.flags = flags
-                self.fflags = fflags
-                self.filterData = filterData
-                self.data = data
-            }
+            public var data: Data = .zero
         }
     }
 
