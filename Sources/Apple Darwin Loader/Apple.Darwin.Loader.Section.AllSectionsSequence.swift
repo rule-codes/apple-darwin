@@ -10,7 +10,7 @@
 
             @safe
             public struct AllSectionsSequence: @unsafe Swift.Sequence {
-                let name: Name
+                let name: Loader.Section.Name
             }
         }
 

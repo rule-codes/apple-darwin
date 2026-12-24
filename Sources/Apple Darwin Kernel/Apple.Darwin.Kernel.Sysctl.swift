@@ -18,16 +18,8 @@
             var value = T(0)
             var size = MemoryLayout<T>.size
 
-            var utf8 = Array(name.utf8)
-            utf8.append(0)
-            let result = utf8.withUnsafeBufferPointer { buffer -> Int32 in
-                guard let base = buffer.baseAddress else {
-                    preconditionFailure("A null-terminated array has a base address")
-                }
-                let namePtr = unsafe UnsafeRawPointer(base).assumingMemoryBound(
-                    to: CChar.self
-                )
-                return unsafe sysctlbyname(namePtr, &value, &size, nil, 0)
+            let result = name.withCString { cName in
+                unsafe sysctlbyname(cName, &value, &size, nil, 0)
             }
             guard result == 0 else {
                 throw .current()
