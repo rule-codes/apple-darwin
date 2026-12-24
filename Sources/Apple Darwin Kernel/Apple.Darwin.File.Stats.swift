@@ -1,7 +1,7 @@
 #if canImport(Darwin)
     public import Apple_Darwin
     @_spi(Syscall) public import ISO_9945
-    import ISO_9945_Kernel_File
+    @_spi(Syscall) import ISO_9945_Kernel_File
     internal import String
     internal import Time
     internal import Darwin
@@ -75,7 +75,7 @@
         internal static func get(path: UnsafePointer<CChar>) throws(Error) -> Self {
             var sb = PlatformStat()
             guard unsafe stat(path, &sb) == 0 else {
-                throw Error(_posixErrno: errno)
+                throw Error(posixErrno: errno)
             }
             return Self(_from: sb)
         }
@@ -91,7 +91,7 @@
         internal static func lget(path: UnsafePointer<CChar>) throws(Error) -> Self {
             var sb = PlatformStat()
             guard unsafe lstat(path, &sb) == 0 else {
-                throw Error(_posixErrno: errno)
+                throw Error(posixErrno: errno)
             }
             return Self(_from: sb)
         }
@@ -99,7 +99,7 @@
         internal static func get(fd: Int32) throws(Error) -> Self {
             var sb = PlatformStat()
             guard unsafe fstat(fd, &sb) == 0 else {
-                throw Error(_posixErrno: errno)
+                throw Error(posixErrno: errno)
             }
             return Self(_from: sb)
         }
@@ -137,7 +137,7 @@
 
             let base = ISO.`9945`.Kernel.File.Stats(
                 size: ISO.`9945`.Kernel.File.Size(Int64(sb.st_size)),
-                type: ISO.`9945`.Kernel.File.Stats.Kind(_mode: sb.st_mode),
+                type: ISO.`9945`.Kernel.File.Stats.Kind(mode: sb.st_mode),
                 permissions: ISO.`9945`.Kernel.File.Permissions(
                     rawValue: UInt16(sb.st_mode & 0o7777)
                 ),
@@ -154,49 +154,4 @@
             self.init(base: base, birthtime: btime)
         }
     }
-
-    extension ISO.`9945`.Kernel.File.Stats.Error {
-
-        internal init(_posixErrno code: Int32) {
-            let errorCode = Error::Error.Code.posix(code)
-            if let e = ISO.`9945`.Kernel.Descriptor.Validity.Error(code: errorCode) {
-                self = .handle(e)
-                return
-            }
-            self = .platform(Error::Error(code: errorCode))
-        }
-    }
-
-    extension ISO.`9945`.Kernel.File.Stats.Kind {
-
-        internal init(_mode: mode_t) {
-            let fileType = _mode & S_IFMT
-            switch fileType {
-            case S_IFREG:
-                self = .regular
-
-            case S_IFDIR:
-                self = .directory
-
-            case S_IFLNK:
-                self = .link(.symbolic)
-
-            case S_IFBLK:
-                self = .device(.block)
-
-            case S_IFCHR:
-                self = .device(.character)
-
-            case S_IFIFO:
-                self = .fifo
-
-            case S_IFSOCK:
-                self = .socket
-
-            default:
-                self = .unknown
-            }
-        }
-    }
-
 #endif
