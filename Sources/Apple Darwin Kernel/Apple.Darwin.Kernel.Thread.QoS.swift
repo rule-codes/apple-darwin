@@ -28,6 +28,8 @@
 
     extension Apple.Darwin.Kernel.Thread.QoS {
 
+        public var priority: UInt32 { rawValue }
+
         public init?(priority: UInt32) {
             switch priority {
             case QOS_CLASS_USER_INTERACTIVE.rawValue,
