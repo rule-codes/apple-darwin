@@ -188,7 +188,6 @@ let package = Package(
                 .target(name: "Apple Darwin"),
                 .target(name: "Darwin Kernel Shims"),
                 .product(name: "Loader", package: "loader", condition: .when(traits: ["Loader"])),
-                .product(name: "String", package: "string", condition: .when(traits: ["Loader"])),
                 .product(name: "Tagged", package: "tagged", condition: .when(traits: ["Loader"])),
                 .product(name: "Cardinal", package: "cardinal", condition: .when(traits: ["Loader"])),
                 .product(name: "Difference", package: "difference", condition: .when(traits: ["Loader"])),
