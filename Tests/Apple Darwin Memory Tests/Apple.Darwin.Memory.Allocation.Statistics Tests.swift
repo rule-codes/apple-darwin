@@ -25,7 +25,7 @@
         @Test
         func `bytes in use grow while an allocation is held`() {
             let before = Apple.Darwin.Memory.Allocation.Statistics.capture()
-            let held = [UInt8](repeating: 1, count: 1 << 20)
+            let held = [UInt8](repeating: 1, count: 1 << 26)
             let during = Apple.Darwin.Memory.Allocation.Statistics.capture()
             withExtendedLifetime(held) {
                 #expect(during.bytesInUse > before.bytesInUse)
