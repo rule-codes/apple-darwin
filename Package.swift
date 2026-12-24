@@ -222,6 +222,7 @@ let package = Package(
             name: "Apple Darwin Kernel Tests",
             dependencies: [
                 .target(name: "Apple Darwin Kernel"),
+                .target(name: "Darwin Kernel Shims"),
                 .product(name: "Clock", package: "clock"),
                 .product(name: "Error", package: "error"),
                 .product(name: "ISO 9945", package: "iso-9945"),
