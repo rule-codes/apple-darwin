@@ -16,16 +16,9 @@
 
         extension Apple.Darwin.Loader.Section {
 
-            public typealias Name = Loader.Section.Name
-
-            public typealias Bounds = Loader.Section.Bounds
-        }
-
-        extension Apple.Darwin.Loader.Section {
-
             @unsafe
             public static func withDataBytes<R: ~Copyable>(
-                for name: Name,
+                for name: Loader.Section.Name,
                 in header: Apple.Darwin.Loader.Image.Header,
                 _ body: (UnsafeRawBufferPointer) -> R
             ) -> R? {
@@ -55,9 +48,9 @@
             }
 
             public static func withData<R: ~Copyable>(
-                for name: Name,
+                for name: Loader.Section.Name,
                 in header: Apple.Darwin.Loader.Image.Header,
-                _ body: (Bounds) -> R
+                _ body: (Loader.Section.Bounds) -> R
             ) -> R? {
                 guard let machO = name.machO else {
                     return nil
@@ -81,7 +74,7 @@
                     count: Int(clamping: size)
                 )
 
-                let bounds = unsafe Bounds(
+                let bounds = unsafe Loader.Section.Bounds(
                     imageAddress: header.address,
                     buffer: buffer
                 )
@@ -90,9 +83,9 @@
             }
 
             public static func data(
-                for name: Name,
+                for name: Loader.Section.Name,
                 in header: Apple.Darwin.Loader.Image.Header
-            ) -> Bounds? {
+            ) -> Loader.Section.Bounds? {
                 withData(for: name, in: header) { bounds in
                     bounds
                 }
@@ -101,7 +94,7 @@
 
         extension Apple.Darwin.Loader.Section {
 
-            public static func all(_ name: Name) -> AllSectionsSequence {
+            public static func all(_ name: Loader.Section.Name) -> AllSectionsSequence {
                 AllSectionsSequence(name: name)
             }
         }

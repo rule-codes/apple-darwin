@@ -30,17 +30,8 @@
                 name: Swift::String,
                 in scope: Scope
             ) throws(Loader.Error) -> UnsafeRawPointer {
-
-                var utf8 = Array(name.utf8)
-                utf8.append(0)
-                return try utf8.withUnsafeBufferPointer { buffer throws(Loader.Error) in
-                    guard let base = buffer.baseAddress else {
-                        preconditionFailure("A null-terminated array has a base address")
-                    }
-                    let cName = unsafe UnsafeRawPointer(base).assumingMemoryBound(
-                        to: CChar.self
-                    )
-                    return try unsafe lookup(name: cName, in: scope)
+                try name.withCString { cName throws(Loader.Error) in
+                    try unsafe lookup(name: cName, in: scope)
                 }
             }
 

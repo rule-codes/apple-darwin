@@ -2,7 +2,7 @@
     #if os(macOS) || os(iOS) || os(tvOS) || os(watchOS) || os(visionOS)
 
         public import Apple_Darwin
-        internal import Loader
+        public import Loader
         internal import Tagged
         internal import Cardinal
         internal import Ordinal
@@ -11,13 +11,13 @@
 
             @safe
             public struct Iterator: @unsafe IteratorProtocol {
-                let name: Apple.Darwin.Loader.Section.Name
+                let name: Loader.Section.Name
                 var currentIndex: Apple.Darwin.Loader.Image.Index
             }
         }
 
         extension Apple.Darwin.Loader.Section.AllSectionsSequence.Iterator {
-            public mutating func next() -> Apple.Darwin.Loader.Section.Bounds? {
+            public mutating func next() -> Loader.Section.Bounds? {
                 let end = Apple.Darwin.Loader.Image.count.map(Ordinal.init)
 
                 while currentIndex < end {

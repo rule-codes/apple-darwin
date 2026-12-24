@@ -15,7 +15,7 @@
         @unsafe
         internal static func list(
             path: UnsafePointer<CChar>,
-            resolution: Resolution = .follow
+            resolution: Apple.Darwin.Kernel.File.Resolution = .follow
         ) throws(Error) -> [Swift::String] {
             let options: Int32 = resolution == .follow ? 0 : XATTR_NOFOLLOW
 
@@ -66,7 +66,7 @@
         internal static func get(
             name: UnsafePointer<CChar>,
             path: UnsafePointer<CChar>,
-            resolution: Resolution = .follow
+            resolution: Apple.Darwin.Kernel.File.Resolution = .follow
         ) throws(Error) -> [UInt8] {
             let options: Int32 = resolution == .follow ? 0 : XATTR_NOFOLLOW
 
@@ -120,7 +120,7 @@
             name: UnsafePointer<CChar>,
             value: UnsafeRawBufferPointer,
             path: UnsafePointer<CChar>,
-            resolution: Resolution = .follow
+            resolution: Apple.Darwin.Kernel.File.Resolution = .follow
         ) throws(Error) {
             let options: Int32 = resolution == .follow ? 0 : XATTR_NOFOLLOW
 
@@ -163,7 +163,7 @@
         internal static func remove(
             name: UnsafePointer<CChar>,
             path: UnsafePointer<CChar>,
-            resolution: Resolution = .follow
+            resolution: Apple.Darwin.Kernel.File.Resolution = .follow
         ) throws(Error) {
             let options: Int32 = resolution == .follow ? 0 : XATTR_NOFOLLOW
 
@@ -194,16 +194,7 @@
             let names = try list(source)
 
             for name in names {
-
-                var utf8 = Array(name.utf8)
-                utf8.append(0)
-                try utf8.withUnsafeBufferPointer { buffer throws(Error) in
-                    guard let base = buffer.baseAddress else {
-                        preconditionFailure("A null-terminated array has a base address")
-                    }
-                    let namePtr = unsafe UnsafeRawPointer(base).assumingMemoryBound(
-                        to: CChar.self
-                    )
+                try name.withCString { namePtr throws(Error) in
                     let value = try unsafe get(name: namePtr, source)
 
                     try value.withUnsafeBufferPointer { valueBuffer throws(Error) in
@@ -241,31 +232,13 @@
 
             return names
         }
-
-        @unsafe
-        fileprivate static func withCName<R, E: Swift::Error>(
-            _ name: Swift::String,
-            _ body: (UnsafePointer<CChar>) throws(E) -> R
-        ) throws(E) -> R {
-            var utf8 = Array(name.utf8)
-            utf8.append(0)
-            return try utf8.withUnsafeBufferPointer { buffer throws(E) in
-                guard let base = buffer.baseAddress else {
-                    preconditionFailure("A null-terminated array has a base address")
-                }
-                let ptr = unsafe UnsafeRawPointer(base).assumingMemoryBound(
-                    to: CChar.self
-                )
-                return try unsafe body(ptr)
-            }
-        }
     }
 
     extension Apple.Darwin.Kernel.File.Attributes.Extended {
 
         public static func list(
             path: borrowing Path.Borrowed,
-            resolution: Resolution = .follow
+            resolution: Apple.Darwin.Kernel.File.Resolution = .follow
         ) throws(Error) -> [Swift::String] {
             try unsafe path.withUnsafePointer { pathPtr throws(Error) in
                 try unsafe list(
@@ -278,9 +251,9 @@
         public static func get(
             name: Swift::String,
             path: borrowing Path.Borrowed,
-            resolution: Resolution = .follow
+            resolution: Apple.Darwin.Kernel.File.Resolution = .follow
         ) throws(Error) -> [UInt8] {
-            try unsafe withCName(name) { namePtr throws(Error) in
+            try name.withCString { namePtr throws(Error) in
                 try unsafe path.withUnsafePointer { pathPtr throws(Error) in
                     try unsafe get(
                         name: namePtr,
@@ -295,7 +268,7 @@
             name: Swift::String,
             _ fd: Int32
         ) throws(Error) -> [UInt8] {
-            try unsafe withCName(name) { namePtr throws(Error) in
+            try name.withCString { namePtr throws(Error) in
                 try unsafe get(name: namePtr, fd)
             }
         }
@@ -305,9 +278,9 @@
             name: Swift::String,
             value: UnsafeRawBufferPointer,
             path: borrowing Path.Borrowed,
-            resolution: Resolution = .follow
+            resolution: Apple.Darwin.Kernel.File.Resolution = .follow
         ) throws(Error) {
-            try unsafe withCName(name) { namePtr throws(Error) in
+            try name.withCString { namePtr throws(Error) in
                 try unsafe path.withUnsafePointer { pathPtr throws(Error) in
                     try unsafe set(
                         name: namePtr,
@@ -324,7 +297,7 @@
             value: UnsafeRawBufferPointer,
             _ fd: Int32
         ) throws(Error) {
-            try unsafe withCName(name) { namePtr throws(Error) in
+            try name.withCString { namePtr throws(Error) in
                 try unsafe set(name: namePtr, value: value, fd)
             }
         }
@@ -332,9 +305,9 @@
         public static func remove(
             name: Swift::String,
             path: borrowing Path.Borrowed,
-            resolution: Resolution = .follow
+            resolution: Apple.Darwin.Kernel.File.Resolution = .follow
         ) throws(Error) {
-            try unsafe withCName(name) { namePtr throws(Error) in
+            try name.withCString { namePtr throws(Error) in
                 try unsafe path.withUnsafePointer { pathPtr throws(Error) in
                     try unsafe remove(
                         name: namePtr,
@@ -349,7 +322,7 @@
             name: Swift::String,
             _ fd: Int32
         ) throws(Error) {
-            try unsafe withCName(name) { namePtr throws(Error) in
+            try name.withCString { namePtr throws(Error) in
                 try unsafe remove(name: namePtr, fd)
             }
         }
