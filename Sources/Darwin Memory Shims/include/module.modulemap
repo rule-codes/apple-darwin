@@ -1,5 +1,6 @@
 module Darwin_Memory_Shims {
     header "shim.h"
     header "allocation_count.h"
+    header "allocation_trace.h"
     export *
 }

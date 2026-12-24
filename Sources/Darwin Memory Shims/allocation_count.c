@@ -1,6 +1,7 @@
 #if defined(__APPLE__)
 
 #include "include/allocation_count.h"
+#include "include/allocation_trace.h"
 #include <pthread.h>
 #include <stdint.h>
 #include <stdlib.h>
@@ -38,6 +39,7 @@ static void allocation_count_logger(uint32_t type, uintptr_t arg1, uintptr_t arg
             count->calls += 1;
             count->bytes += size;
         }
+        if (__atomic_load_n(&darwin_allocation_trace_active, __ATOMIC_RELAXED) != 0) darwin_allocation_trace_add(size);
     }
     if (allocation_count_previous != NULL) {
         allocation_count_previous(type, arg1, arg2, arg3, result, skip + 1);
