@@ -53,7 +53,7 @@
             var size = mach_msg_type_number_t(
                 MemoryLayout<mach_port_status_t>.size / MemoryLayout<integer_t>.size
             )
-            return unsafe withUnsafeMutableBytes(of: &status) { bytes in
+            return withUnsafeMutableBytes(of: &status) { bytes in
                 unsafe mach_port_get_attributes(
                     swift_mach_task_self(),
                     rawValue,
