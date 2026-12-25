@@ -142,6 +142,7 @@ let package = Package(
                 .product(name: "ISO 9945", package: "iso-9945"),
                 .product(name: "ISO 9945 Kernel File", package: "iso-9945"),
                 .product(name: "ISO 9945 Kernel Socket", package: "iso-9945"),
+                .product(name: "ISO 9945 Kernel Socket Address", package: "iso-9945"),
                 .product(name: "Memory", package: "memory"),
                 .product(name: "Product Macro", package: "product"),
             ]
@@ -228,6 +229,7 @@ let package = Package(
                 .product(name: "Clock", package: "clock"),
                 .product(name: "Error", package: "error"),
                 .product(name: "ISO 9945", package: "iso-9945"),
+                .product(name: "ISO 9945 Kernel Socket", package: "iso-9945"),
                 .product(name: "Path", package: "path"),
             ]
         ),

@@ -10,6 +10,10 @@
 #include <fcntl.h>
 #include <dlfcn.h>
 #include <mach/mach.h>
+#include <sys/socket.h>
+#if __has_include(<sys/vsock.h>)
+#include <sys/vsock.h>
+#endif
 
 static inline int swift_shm_open(const char *name, int oflag, mode_t mode) {
     return shm_open(name, oflag, mode);
