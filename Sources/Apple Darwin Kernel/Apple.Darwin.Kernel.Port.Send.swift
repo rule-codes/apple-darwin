@@ -27,7 +27,7 @@
                 self.name = name
             }
 
-            fileprivate init(owned name: Name) {
+            public init(unchecked name: Name) {
                 self.name = name
             }
 
@@ -41,18 +41,34 @@
     extension Apple.Darwin.Kernel.Port.Send {
 
         public func copy() throws(Apple.Darwin.Kernel.Port.Error) -> Apple.Darwin.Kernel.Port.Send {
+            guard !name.isDead else { throw .deadName }
             let result = name.count(MACH_PORT_RIGHT_SEND, by: 1)
             guard result == KERN_SUCCESS else {
                 try name.check(MACH_PORT_RIGHT_SEND)
                 throw Apple.Darwin.Kernel.Port.Error(result)
             }
-            return Apple.Darwin.Kernel.Port.Send(owned: name)
+            return Apple.Darwin.Kernel.Port.Send(unchecked: name)
         }
 
         public func withName<Result: ~Copyable, Failure: Swift::Error>(
             _ body: (Apple.Darwin.Kernel.Port.Name) throws(Failure) -> Result
         ) throws(Failure) -> Result {
             try body(name)
+        }
+
+        public static func borrow<Result: ~Copyable, Failure: Swift::Error>(
+            _ name: Apple.Darwin.Kernel.Port.Name,
+            _ body: (borrowing Apple.Darwin.Kernel.Port.Send) throws(Failure) -> Result
+        ) throws(Failure) -> Result {
+            let right = Apple.Darwin.Kernel.Port.Send(unchecked: name)
+            do throws(Failure) {
+                let result = try body(right)
+                _ = right.take()
+                return result
+            } catch {
+                _ = right.take()
+                throw error
+            }
         }
 
         public consuming func take() -> Apple.Darwin.Kernel.Port.Name {

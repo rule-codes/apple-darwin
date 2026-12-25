@@ -68,6 +68,31 @@
             #expect(throws: Port.Error.invalidRight) { _ = try Port.Send(adopting: name) }
             _ = consume receive
         }
+
+        @Test
+        func `a borrowed right is not given back`() throws {
+            let receive = try Port.Receive()
+            let name = try Port.Send(to: receive).take()
+            let copy = try Port.Send.borrow(name) { send throws(Port.Error) in try send.copy().take() }
+            #expect(copy == name)
+            #expect(name.references(MACH_PORT_RIGHT_SEND) == 2)
+            _ = Port.Send(unchecked: name)
+            _ = Port.Send(unchecked: copy)
+            #expect(name.references(MACH_PORT_RIGHT_SEND) == 0)
+            _ = consume receive
+        }
+
+        @Test
+        func `a dead port cannot be copied`() {
+            let send = Port.Send(unchecked: Port.Name(rawValue: .max))
+            var failure: Port.Error?
+            do throws(Port.Error) {
+                _ = try send.copy()
+            } catch {
+                failure = error
+            }
+            #expect(failure == .deadName)
+        }
     }
 
 #endif

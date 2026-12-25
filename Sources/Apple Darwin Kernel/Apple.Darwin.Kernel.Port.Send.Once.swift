@@ -29,6 +29,10 @@
                 self.name = name
             }
 
+            public init(unchecked name: Apple.Darwin.Kernel.Port.Name) {
+                self.name = name
+            }
+
             deinit {
                 let result = name.deallocate()
                 precondition(result == KERN_SUCCESS, "the send-once right was given back by another owner")

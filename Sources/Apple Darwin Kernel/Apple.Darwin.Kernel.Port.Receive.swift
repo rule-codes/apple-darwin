@@ -10,7 +10,7 @@
 
             internal let name: Name
 
-            public let context: UInt64?
+            public private(set) var context: UInt64?
 
             public init() throws(Error) {
                 var name: mach_port_name_t = 0
@@ -34,6 +34,11 @@
                 self.context = context
             }
 
+            public init(unchecked name: Name, context: UInt64? = nil) {
+                self.name = name
+                self.context = context
+            }
+
             deinit {
                 let result =
                     if let context {
@@ -52,6 +57,46 @@
             _ body: (Apple.Darwin.Kernel.Port.Name) throws(Failure) -> Result
         ) throws(Failure) -> Result {
             try body(name)
+        }
+
+        public static func borrow<Result: ~Copyable, Failure: Swift::Error>(
+            _ name: Apple.Darwin.Kernel.Port.Name,
+            context: UInt64? = nil,
+            _ body: (borrowing Apple.Darwin.Kernel.Port.Receive) throws(Failure) -> Result
+        ) throws(Failure) -> Result {
+            let right = Apple.Darwin.Kernel.Port.Receive(unchecked: name, context: context)
+            do throws(Failure) {
+                let result = try body(right)
+                _ = right.take()
+                return result
+            } catch {
+                _ = right.take()
+                throw error
+            }
+        }
+
+        public mutating func addGuard(context: UInt64) throws(Apple.Darwin.Kernel.Port.Error) {
+            let result = name.protect(context: context)
+            guard result == KERN_SUCCESS else { throw Apple.Darwin.Kernel.Port.Error(result) }
+            self.context = context
+        }
+
+        public mutating func removeGuard() throws(Apple.Darwin.Kernel.Port.Error) {
+            let result = name.unprotect(context: context ?? 0)
+            guard result == KERN_SUCCESS else { throw Apple.Darwin.Kernel.Port.Error(result) }
+            context = nil
+        }
+
+        public func makeSendCount() throws(Apple.Darwin.Kernel.Port.Error) -> UInt32 {
+            var status = mach_port_status_t()
+            let result = name.readStatus(&status)
+            guard result == KERN_SUCCESS else { throw Apple.Darwin.Kernel.Port.Error(result) }
+            return status.mps_mscount
+        }
+
+        public func setMakeSendCount(_ count: UInt32) throws(Apple.Darwin.Kernel.Port.Error) {
+            let result = name.setSendCount(count)
+            guard result == KERN_SUCCESS else { throw Apple.Darwin.Kernel.Port.Error(result) }
         }
 
         public consuming func take() -> Apple.Darwin.Kernel.Port.Name {

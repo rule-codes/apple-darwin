@@ -57,6 +57,53 @@
         func `a name that denotes nothing is an error`() {
             #expect(throws: Port.Error.invalidName) { _ = try Port.Receive(adopting: Port.Name(rawValue: 0)) }
         }
+
+        @Test
+        func `an unchecked right is taken over and given back`() throws {
+            let name = try Port.Receive().take()
+            _ = Port.Receive(unchecked: name)
+            #expect(name.references(MACH_PORT_RIGHT_RECEIVE) == nil)
+        }
+
+        @Test
+        func `a borrowed right is not given back`() throws {
+            let name = try Port.Receive().take()
+            let borrowed = Port.Receive.borrow(name) { right in right.withName { $0 } }
+            #expect(borrowed == name)
+            #expect(name.references(MACH_PORT_RIGHT_RECEIVE) == 1)
+            _ = Port.Receive(unchecked: name)
+        }
+
+        @Test
+        func `a guard is put on a right and taken off`() throws {
+            var receive = try Port.Receive()
+            let name = receive.withName { $0 }
+            try receive.addGuard(context: 0x5EED)
+            let guarded = receive.context
+            #expect(guarded == 0x5EED)
+            try receive.removeGuard()
+            let removed = receive.context
+            #expect(removed == nil)
+            _ = consume receive
+            #expect(name.references(MACH_PORT_RIGHT_RECEIVE) == nil)
+        }
+
+        @Test
+        func `the make-send count counts the send rights made and can be set`() throws {
+            let receive = try Port.Receive()
+            let start = try receive.makeSendCount()
+            #expect(start == 0)
+            let send = try Port.Send(to: receive)
+            let once = try Port.Send.Once(to: receive)
+            let made = try receive.makeSendCount()
+            #expect(made == 1)
+            try receive.setMakeSendCount(7)
+            let set = try receive.makeSendCount()
+            #expect(set == 7)
+            _ = consume send
+            _ = consume once
+            _ = consume receive
+        }
     }
 
 #endif

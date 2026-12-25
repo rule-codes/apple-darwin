@@ -39,6 +39,35 @@
             mach_port_destruct(swift_mach_task_self(), rawValue, 0, mach_port_context_t(context))
         }
 
+        internal var isDead: Bool { rawValue == UInt32.max }
+
+        internal func protect(context: UInt64) -> kern_return_t {
+            mach_port_guard(swift_mach_task_self(), rawValue, mach_port_context_t(context), 0)
+        }
+
+        internal func unprotect(context: UInt64) -> kern_return_t {
+            mach_port_unguard(swift_mach_task_self(), rawValue, mach_port_context_t(context))
+        }
+
+        internal func readStatus(_ status: inout mach_port_status_t) -> kern_return_t {
+            var size = mach_msg_type_number_t(
+                MemoryLayout<mach_port_status_t>.size / MemoryLayout<integer_t>.size
+            )
+            return unsafe withUnsafeMutableBytes(of: &status) { bytes in
+                unsafe mach_port_get_attributes(
+                    swift_mach_task_self(),
+                    rawValue,
+                    MACH_PORT_RECEIVE_STATUS,
+                    bytes.baseAddress?.assumingMemoryBound(to: integer_t.self),
+                    &size
+                )
+            }
+        }
+
+        internal func setSendCount(_ count: UInt32) -> kern_return_t {
+            mach_port_set_mscount(swift_mach_task_self(), rawValue, count)
+        }
+
         private static func mask(_ right: mach_port_right_t) -> mach_port_type_t {
             1 << (right + 16)
         }
