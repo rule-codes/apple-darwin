@@ -64,6 +64,7 @@
         @Test
         func `a recording changes no count`() {
             _ = Apple.Darwin.Memory.Allocation.Count.capture()
+            _ = Apple.Darwin.Memory.Allocation.Count.measure { tracedUncountedAllocation() }
             let plain = Apple.Darwin.Memory.Allocation.Count.measure { tracedUncountedAllocation() }
             var recorded = Apple.Darwin.Memory.Allocation.Count()
             _ = Apple.Darwin.Memory.Allocation.Trace.record(depth: Cardinal(32), capacity: Cardinal(4096)) {
