@@ -50,7 +50,7 @@ let package = Package(
         .trait(name: "Loader", description: "Dynamic library loader (dyld/dlopen)")
     ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/apple", branch: "main"),
+        .package(url: "https://github.com/rule-codes/apple-publications", branch: "main"),
         .package(url: "https://github.com/rule-codes/standard-library-extensions", branch: "main"),
         .package(url: "https://github.com/rule-codes/clock", branch: "main"),
         .package(
@@ -115,7 +115,7 @@ let package = Package(
         .target(
             name: "Apple Darwin",
             dependencies: [
-                .product(name: "Apple", package: "apple")
+                .product(name: "Apple", package: "apple-publications")
             ]
         ),
 
