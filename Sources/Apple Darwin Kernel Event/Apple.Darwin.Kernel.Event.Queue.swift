@@ -22,6 +22,8 @@
 
     extension Apple.Darwin.Kernel.Event.Queue {
 
+        public var rawDescriptor: Int32 { descriptor._rawValue }
+
         public func register(events: [Event]) throws(Error) {
             try Self.register(self, events: events)
         }
