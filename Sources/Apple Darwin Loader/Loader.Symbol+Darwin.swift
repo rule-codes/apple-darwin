@@ -27,12 +27,10 @@
 
             @unsafe
             public static func lookup(
-                name: Swift::String,
+                name: UnsafePointer<CChar>,
                 in scope: Scope
             ) throws(Loader.Error) -> UnsafeRawPointer {
-                try name.withCString { cName throws(Loader.Error) in
-                    try unsafe Loader.Symbol.lookup(name: cName, handle: scope.dlsymHandle)
-                }
+                try unsafe Loader.Symbol.lookup(name: name, handle: scope.dlsymHandle)
             }
         }
 

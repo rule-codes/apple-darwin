@@ -16,6 +16,13 @@
         }
 
         @Test
+        func `a name that already stands as a C string is found as its literal is`() throws {
+            let expected = try unsafe Loader.Symbol.lookup(name: "getpid", in: .default)
+            let found = try "getpid".withCString { try unsafe Loader.Symbol.lookup(name: $0, in: .default) }
+            #expect(unsafe found == expected)
+        }
+
+        @Test
         func `a symbol that no image has is an error`() {
             #expect(throws: Loader.Error.self) {
                 _ = try unsafe Loader.Symbol.lookup(name: "rule_codes_no_such_symbol", in: .default)
