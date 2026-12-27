@@ -19,7 +19,7 @@
 
         public static func all(openedBy process: ISO.`9945`.Kernel.Process.ID) throws(Error::Error) -> [Self] {
             let id = Int32(process)
-            let room = unsafe proc_pidinfo(id, PROC_PIDLISTFDS, 0, nil, 0)
+            let room = proc_pidinfo(id, PROC_PIDLISTFDS, 0, nil, 0)
             guard room > 0 else { throw Error::Error(code: .posix(errno)) }
             let stride = MemoryLayout<proc_fdinfo>.stride
             var descriptors = [proc_fdinfo](repeating: proc_fdinfo(), count: Int(room) / stride)

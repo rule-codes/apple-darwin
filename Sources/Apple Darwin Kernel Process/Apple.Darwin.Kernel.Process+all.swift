@@ -4,7 +4,7 @@
     extension Apple.Darwin.Kernel.Process {
 
         public static func all() throws(Error::Error) -> [ISO.`9945`.Kernel.Process.ID] {
-            let expected = unsafe proc_listallpids(nil, 0)
+            let expected = proc_listallpids(nil, 0)
             guard expected > 0 else { throw Error::Error(code: .posix(errno)) }
             var processes = [pid_t](repeating: 0, count: Int(expected) + 64)
             let size = Int32(processes.count * MemoryLayout<pid_t>.stride)
