@@ -4,7 +4,7 @@
 
     extension Apple.Darwin.Kernel.File {
 
-        @frozen public enum Flags: Sendable {}
+        public enum Flags: Sendable {}
     }
 
 #endif
