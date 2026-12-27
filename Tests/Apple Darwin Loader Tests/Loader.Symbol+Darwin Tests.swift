@@ -10,7 +10,7 @@
         func `a symbol of the C library is found where dlsym finds it`() throws {
             let handle = unsafe dlopen(nil, RTLD_NOW)
             defer { _ = unsafe dlclose(handle) }
-            let expected = unsafe dlsym(handle, "getpid").map { unsafe UnsafeRawPointer($0) }
+            let expected = unsafe dlsym(handle, "getpid").map { UnsafeRawPointer($0) }
             let found = try unsafe Loader.Symbol.lookup(name: "getpid", in: .default)
             #expect(unsafe found == expected)
         }
