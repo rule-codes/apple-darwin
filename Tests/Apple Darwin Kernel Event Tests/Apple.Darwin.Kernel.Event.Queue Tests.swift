@@ -165,8 +165,8 @@
             #expect(try queue.poll(into: &none, timeout: nil) == 0)
         }
 
-        @Test(arguments: [Duration.seconds(Int64.max), .seconds(Int64.max) * 10])
-        func `a poll whose timeout no clock can hold still reports what is there`(timeout: Duration) throws {
+        @Test(arguments: [Duration.seconds(Int32.max), .seconds(Int64(Int32.max) + 1), .seconds(Int64.max), .seconds(Int64.max) * 10])
+        func `a poll whose timeout is longer than the kernel takes still reports what is there`(timeout: Duration) throws {
             let queue = try Kernel.Event.Queue()
             try queue.wakeup()()
             var events = Self.room(1)

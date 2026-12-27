@@ -4,7 +4,7 @@
     extension timespec {
 
         package init(_ duration: Duration) {
-            let bounded = min(max(duration, .seconds(Int.min)), .seconds(Int.max))
+            let bounded = min(max(duration, .seconds(Int32.min)), .seconds(Int32.max))
             let (seconds, attoseconds) = bounded.components
             self.init(tv_sec: Int(seconds), tv_nsec: Int(attoseconds / 1_000_000_000))
         }
