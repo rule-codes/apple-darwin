@@ -78,29 +78,7 @@
             _ kq: borrowing Apple.Darwin.Kernel.Event.Queue,
             events: [Event]
         ) throws(Apple.Darwin.Kernel.Event.Queue.Error) {
-            guard !events.isEmpty else { return }
-
-            try withUnsafeTemporaryAllocation(
-                of: CKevent.self,
-                capacity: events.count
-            ) { buffer throws(Apple.Darwin.Kernel.Event.Queue.Error) in
-                for i in (0..<events.count) {
-                    unsafe buffer[i] = unsafe events[i].cValue
-                }
-                let result = unsafe _kevent(
-                    kq.descriptor._rawValue,
-                    buffer.baseAddress,
-                    Int32(events.count),
-                    nil,
-                    0,
-                    nil
-                )
-                guard result >= 0 else {
-                    let code = Error::Error.Code.posix(errno)
-                    if code.posix == EINTR { throw .interrupted }
-                    throw .kevent(code)
-                }
-            }
+            try register(rawDescriptor: kq.descriptor._rawValue, events: events)
         }
 
         package static func register(
@@ -108,6 +86,7 @@
             events: [Event]
         ) throws(Apple.Darwin.Kernel.Event.Queue.Error) {
             guard !events.isEmpty else { return }
+            guard let count = Int32(exactly: events.count) else { throw .kevent(.posix(EINVAL)) }
 
             try withUnsafeTemporaryAllocation(
                 of: CKevent.self,
@@ -119,7 +98,7 @@
                 let result = unsafe _kevent(
                     kq,
                     buffer.baseAddress,
-                    Int32(events.count),
+                    count,
                     nil,
                     0,
                     nil
@@ -141,11 +120,11 @@
             timeout: Swift.Duration?
         ) throws(Apple.Darwin.Kernel.Event.Queue.Error) -> Int {
             guard !events.isEmpty else { return 0 }
-            let count = events.count
+            let count = Int32(clamping: events.count)
 
             return try withUnsafeTemporaryAllocation(
                 of: CKevent.self,
-                capacity: count
+                capacity: Int(count)
             ) { buffer throws(Apple.Darwin.Kernel.Event.Queue.Error) -> Int in
                 let result: Int32 =
                     if var ts = timespec(timeout) {
@@ -154,7 +133,7 @@
                             nil,
                             0,
                             buffer.baseAddress,
-                            Int32(count),
+                            count,
                             &ts
                         )
                     } else {
@@ -163,7 +142,7 @@
                             nil,
                             0,
                             buffer.baseAddress,
-                            Int32(count),
+                            count,
                             nil
                         )
                     }
@@ -175,51 +154,6 @@
                 let eventCount = Int(result)
                 for i in (0..<eventCount) {
                     events[i] = unsafe Event(buffer[i])
-                }
-                return eventCount
-            }
-        }
-
-        package static func poll(
-            _ kq: borrowing Apple.Darwin.Kernel.Event.Queue,
-            into events: UnsafeMutableBufferPointer<Event>,
-            timeout: Swift.Duration?
-        ) throws(Apple.Darwin.Kernel.Event.Queue.Error) -> Int {
-            guard !events.isEmpty else { return 0 }
-            let count = events.count
-
-            return try withUnsafeTemporaryAllocation(
-                of: CKevent.self,
-                capacity: count
-            ) { buffer throws(Apple.Darwin.Kernel.Event.Queue.Error) -> Int in
-                let result: Int32 =
-                    if var ts = timespec(timeout) {
-                        unsafe _kevent(
-                            kq.descriptor._rawValue,
-                            nil,
-                            0,
-                            buffer.baseAddress,
-                            Int32(count),
-                            &ts
-                        )
-                    } else {
-                        unsafe _kevent(
-                            kq.descriptor._rawValue,
-                            nil,
-                            0,
-                            buffer.baseAddress,
-                            Int32(count),
-                            nil
-                        )
-                    }
-                guard result >= 0 else {
-                    let code = Error::Error.Code.posix(errno)
-                    if code.posix == EINTR { throw .interrupted }
-                    throw .kevent(code)
-                }
-                let eventCount = Int(result)
-                for i in (0..<eventCount) {
-                    unsafe events[i] = unsafe Event(buffer[i])
                 }
                 return eventCount
             }

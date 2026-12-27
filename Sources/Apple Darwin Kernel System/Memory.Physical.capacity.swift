@@ -6,14 +6,11 @@
     extension Memory.Physical {
 
         public static var capacity: Memory.Capacity {
-            let value: UInt64
+            let bytes: UInt
             do throws(Apple.Darwin.Kernel.Sysctl.Error) {
-                value = try Apple.Darwin.Kernel.Sysctl.byName("hw.memsize", as: UInt64.self)
+                bytes = try Apple.Darwin.Kernel.Sysctl.byName("hw.memsize", as: UInt.self)
             } catch {
-                value = 0
-            }
-            guard let bytes = UInt(exactly: value) else {
-                preconditionFailure("hw.memsize is not representable as UInt")
+                bytes = 0
             }
             return Memory.Capacity(_unchecked: Cardinal(bytes))
         }

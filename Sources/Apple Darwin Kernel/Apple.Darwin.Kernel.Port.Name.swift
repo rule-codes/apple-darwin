@@ -49,11 +49,12 @@
             mach_port_unguard(swift_mach_task_self(), rawValue, mach_port_context_t(context))
         }
 
-        internal func readStatus(_ status: inout mach_port_status_t) -> kern_return_t {
+        internal func status() throws(Apple.Darwin.Kernel.Port.Error) -> mach_port_status_t {
+            var status = mach_port_status_t()
             var size = mach_msg_type_number_t(
                 MemoryLayout<mach_port_status_t>.size / MemoryLayout<integer_t>.size
             )
-            return withUnsafeMutableBytes(of: &status) { bytes in
+            let result = withUnsafeMutableBytes(of: &status) { bytes in
                 unsafe mach_port_get_attributes(
                     swift_mach_task_self(),
                     rawValue,
@@ -62,6 +63,12 @@
                     &size
                 )
             }
+            guard result == KERN_SUCCESS else { throw Apple.Darwin.Kernel.Port.Error(result) }
+            return status
+        }
+
+        internal func isGuarded() throws(Apple.Darwin.Kernel.Port.Error) -> Bool {
+            try status().mps_flags & UInt32(MACH_PORT_STATUS_FLAG_GUARDED) != 0
         }
 
         internal func setSendCount(_ count: UInt32) -> kern_return_t {

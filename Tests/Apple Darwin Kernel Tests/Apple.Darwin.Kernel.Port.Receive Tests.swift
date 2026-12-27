@@ -104,6 +104,41 @@
             _ = consume once
             _ = consume receive
         }
+
+        @Test
+        func `a right is adopted only with a context where it is guarded, and without one where it is not`() throws {
+            let invalid = Port.Error.kernel(code: KERN_INVALID_ARGUMENT)
+            let guarded = try Port.Receive(context: 0x5EED).take()
+            #expect(throws: invalid) { _ = try Port.Receive(adopting: guarded) }
+            _ = try Port.Receive(adopting: guarded, context: 0x5EED)
+            let plain = try Port.Receive().take()
+            #expect(throws: invalid) { _ = try Port.Receive(adopting: plain, context: 0x5EED) }
+            _ = try Port.Receive(adopting: plain)
+            #expect(plain.references(MACH_PORT_RIGHT_RECEIVE) == nil)
+        }
+
+        @Test
+        func `a guard that is not there cannot be taken off`() throws {
+            var receive = try Port.Receive()
+            var failure: Port.Error?
+            do throws(Port.Error) {
+                try receive.removeGuard()
+            } catch {
+                failure = error
+            }
+            #expect(failure == .kernel(code: KERN_INVALID_ARGUMENT))
+        }
+
+        #if os(macOS)
+            @Test(.timeLimit(.minutes(1)))
+            func `a right given back twice ends the process`() async {
+                await #expect(processExitsWith: .failure) {
+                    let name = try Apple.Darwin.Kernel.Port.Receive().take()
+                    _ = Apple.Darwin.Kernel.Port.Receive(unchecked: name)
+                    _ = Apple.Darwin.Kernel.Port.Receive(unchecked: name)
+                }
+            }
+        #endif
     }
 
 #endif

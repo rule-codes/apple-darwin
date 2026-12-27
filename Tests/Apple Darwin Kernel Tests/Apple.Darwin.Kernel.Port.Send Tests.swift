@@ -93,6 +93,19 @@
             }
             #expect(failure == .deadName)
         }
+
+        #if os(macOS)
+            @Test(.timeLimit(.minutes(1)))
+            func `a right given back twice ends the process`() async {
+                await #expect(processExitsWith: .failure) {
+                    let receive = try Apple.Darwin.Kernel.Port.Receive()
+                    let name = try Apple.Darwin.Kernel.Port.Send(to: receive).take()
+                    _ = consume receive
+                    _ = Apple.Darwin.Kernel.Port.Send(unchecked: name)
+                    _ = Apple.Darwin.Kernel.Port.Send(unchecked: name)
+                }
+            }
+        #endif
     }
 
 #endif

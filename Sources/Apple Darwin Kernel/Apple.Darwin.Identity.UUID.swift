@@ -17,13 +17,10 @@
         public static func parse(_ string: Swift::String) -> Bytes? {
             var bytes: Bytes = (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
             let result = string.withCString { cString in
-                withUnsafeMutableBytes(of: &bytes) { buffer in
-                    guard let base = buffer.baseAddress else {
-                        preconditionFailure("A 16-byte tuple has a base address")
-                    }
-                    return unsafe swift_uuid_parse(
+                withUnsafeMutablePointer(to: &bytes) { pointer in
+                    unsafe swift_uuid_parse(
                         cString,
-                        base.assumingMemoryBound(to: UInt8.self)
+                        UnsafeMutableRawPointer(pointer).assumingMemoryBound(to: UInt8.self)
                     )
                 }
             }
@@ -37,43 +34,10 @@
             case letterCase: Case = .lower,
             _ body: (Swift::Span<CChar>) -> R
         ) -> R {
-            var output = (
-                CChar(0), CChar(0), CChar(0), CChar(0), CChar(0), CChar(0), CChar(0), CChar(0),
-                CChar(0), CChar(0), CChar(0), CChar(0), CChar(0), CChar(0), CChar(0), CChar(0),
-                CChar(0), CChar(0), CChar(0), CChar(0), CChar(0), CChar(0), CChar(0), CChar(0),
-                CChar(0), CChar(0), CChar(0), CChar(0), CChar(0), CChar(0), CChar(0), CChar(0),
-                CChar(0), CChar(0), CChar(0), CChar(0), CChar(0)
-            )
-            withUnsafeBytes(of: bytes) { input in
-                guard let inputBase = input.baseAddress else {
-                    preconditionFailure("A 16-byte tuple has a base address")
-                }
-                withUnsafeMutableBytes(of: &output) { outputBuffer in
-                    guard let outputBase = outputBuffer.baseAddress else {
-                        preconditionFailure("A 37-byte tuple has a base address")
-                    }
-                    let outputPtr = unsafe outputBase.assumingMemoryBound(
-                        to: CChar.self
-                    )
-                    if letterCase == .upper {
-                        unsafe swift_uuid_unparse_upper(
-                            inputBase.assumingMemoryBound(to: UInt8.self),
-                            outputPtr
-                        )
-                    } else {
-                        unsafe swift_uuid_unparse_lower(
-                            inputBase.assumingMemoryBound(to: UInt8.self),
-                            outputPtr
-                        )
-                    }
-                }
-            }
-            return withUnsafeBytes(of: output) { buffer in
-                guard let base = buffer.baseAddress else {
-                    preconditionFailure("A 37-byte tuple has a base address")
-                }
-                let ptr = unsafe base.assumingMemoryBound(to: CChar.self)
-                let span = unsafe Span(_unsafeStart: ptr, count: 36)
+            let text = characters(of: bytes, case: letterCase)
+            return withUnsafePointer(to: text) { pointer in
+                let start = unsafe UnsafeRawPointer(pointer).assumingMemoryBound(to: CChar.self)
+                let span = unsafe Span(_unsafeStart: start, count: unparseLength)
                 return body(span)
             }
         }
@@ -83,51 +47,30 @@
             case letterCase: Case = .lower,
             _ body: (Swift::String) -> R
         ) -> R {
-            var output = (
-                CChar(0), CChar(0), CChar(0), CChar(0), CChar(0), CChar(0), CChar(0), CChar(0),
-                CChar(0), CChar(0), CChar(0), CChar(0), CChar(0), CChar(0), CChar(0), CChar(0),
-                CChar(0), CChar(0), CChar(0), CChar(0), CChar(0), CChar(0), CChar(0), CChar(0),
-                CChar(0), CChar(0), CChar(0), CChar(0), CChar(0), CChar(0), CChar(0), CChar(0),
-                CChar(0), CChar(0), CChar(0), CChar(0), CChar(0)
-            )
-            withUnsafeBytes(of: bytes) { input in
-                guard let inputBase = input.baseAddress else {
-                    preconditionFailure("A 16-byte tuple has a base address")
-                }
-                withUnsafeMutableBytes(of: &output) { outputBuffer in
-                    guard let outputBase = outputBuffer.baseAddress else {
-                        preconditionFailure("A 37-byte tuple has a base address")
-                    }
-                    let outputPtr = unsafe outputBase.assumingMemoryBound(
-                        to: CChar.self
-                    )
-                    if letterCase == .upper {
-                        unsafe swift_uuid_unparse_upper(
-                            inputBase.assumingMemoryBound(to: UInt8.self),
-                            outputPtr
-                        )
-                    } else {
-                        unsafe swift_uuid_unparse_lower(
-                            inputBase.assumingMemoryBound(to: UInt8.self),
-                            outputPtr
-                        )
-                    }
-                }
-            }
-            return withUnsafeBytes(of: output) { buffer in
-                guard let base = buffer.baseAddress else {
-                    preconditionFailure("A 37-byte tuple has a base address")
-                }
-                let ptr = unsafe base.assumingMemoryBound(to: CChar.self)
-                let str = unsafe Swift::String(cString: ptr)
-                return body(str)
-            }
+            body(unparse(bytes, case: letterCase))
         }
 
         public static func unparse(_ bytes: Bytes, case letterCase: Case = .lower) -> Swift::String {
-            withUnparsed(bytes, case: letterCase) { str in
-                str
+            let text = characters(of: bytes, case: letterCase)
+            return withUnsafePointer(to: text) { pointer in
+                unsafe Swift::String(cString: UnsafeRawPointer(pointer).assumingMemoryBound(to: CChar.self))
             }
         }
+
+        private static func characters(of bytes: Bytes, case letterCase: Case) -> InlineArray<37, CChar> {
+            var text = InlineArray<37, CChar>(repeating: 0)
+            withUnsafePointer(to: bytes) { input in
+                withUnsafeMutablePointer(to: &text) { output in
+                    let source = unsafe UnsafeRawPointer(input).assumingMemoryBound(to: UInt8.self)
+                    let target = unsafe UnsafeMutableRawPointer(output).assumingMemoryBound(to: CChar.self)
+                    switch letterCase {
+                    case .lower: unsafe swift_uuid_unparse_lower(source, target)
+                    case .upper: unsafe swift_uuid_unparse_upper(source, target)
+                    }
+                }
+            }
+            return text
+        }
     }
+
 #endif

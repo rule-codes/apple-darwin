@@ -139,6 +139,45 @@
             #expect(events[0].filter == .timer)
             #expect(events[0].id == id)
         }
+
+        private static func room(_ count: Int) -> [Kernel.Event.Queue.Event] {
+            Array(repeating: Kernel.Event.Queue.Event(id: Kernel.Event.ID(UInt(9)), filter: .read, flags: .none), count: count)
+        }
+
+        @Test
+        func `a poll reports one wakeup however often it was sent, and then none`() throws {
+            let queue = try Kernel.Event.Queue()
+            let wake = try queue.wakeup()
+            var events = Self.room(2)
+            #expect(try queue.poll(into: &events, timeout: .zero) == 0)
+            wake()
+            wake()
+            #expect(try queue.poll(into: &events, timeout: .zero) == 1)
+            #expect(events[0].filter == .user)
+            #expect(try queue.poll(into: &events, timeout: .zero) == 0)
+        }
+
+        @Test
+        func `nothing to register and no room to poll into do nothing`() throws {
+            let queue = try Kernel.Event.Queue()
+            try queue.register(events: [])
+            var none = Self.room(0)
+            #expect(try queue.poll(into: &none, timeout: nil) == 0)
+        }
+
+        @Test
+        func `a negative timeout and an unknown descriptor are errors`() throws {
+            let queue = try Kernel.Event.Queue()
+            var events = Self.room(1)
+            #expect(throws: Kernel.Event.Queue.Error.kevent(.EINVAL)) {
+                _ = try queue.poll(into: &events, timeout: .seconds(-1))
+            }
+            #expect(throws: Kernel.Event.Queue.Error.kevent(.EBADF)) {
+                try queue.register(events: [
+                    Kernel.Event.Queue.Event(id: .descriptor(-1), filter: .read, flags: .add)
+                ])
+            }
+        }
     }
 
 #endif

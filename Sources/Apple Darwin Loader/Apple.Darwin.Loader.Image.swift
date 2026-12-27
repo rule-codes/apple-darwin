@@ -20,29 +20,36 @@
                 Count(_unchecked: Cardinal(UInt(_dyld_image_count())))
             }
 
-            private static func number(of index: Index) -> UInt32? {
-                UInt32(exactly: UInt(bitPattern: Int(bitPattern: index)))
-            }
-
             public static func header(at index: Index) -> Header? {
                 guard
-                    let number = number(of: index),
-                    let header = unsafe _dyld_get_image_header(number)
+                    let position = number(of: index),
+                    let header = unsafe _dyld_get_image_header(position)
                 else {
                     return nil
                 }
                 return unsafe Header(rawValue: UnsafeRawPointer(header))
             }
 
-            public static func slide(at index: Index) -> Difference {
-                guard let number = number(of: index) else { return .zero }
-                return Difference(exactly: _dyld_get_image_vmaddr_slide(number))
+            public static func slide(at index: Index) -> Difference? {
+                guard
+                    let position = number(of: index),
+                    unsafe _dyld_get_image_header(position) != nil
+                else {
+                    return nil
+                }
+                return Difference(exactly: _dyld_get_image_vmaddr_slide(position))
             }
 
             @unsafe
-            internal static func path(at index: Index) -> UnsafePointer<CChar>? {
-                guard let number = number(of: index) else { return nil }
-                return unsafe _dyld_get_image_name(number)
+            private static func path(at index: Index) -> UnsafePointer<CChar>? {
+                guard let position = number(of: index) else {
+                    return nil
+                }
+                return unsafe _dyld_get_image_name(position)
+            }
+
+            private static func number(of index: Index) -> UInt32? {
+                UInt32(exactly: UInt64(index))
             }
         }
 
@@ -52,18 +59,16 @@
                 at index: Index,
                 _ body: (Swift::Span<CChar>) -> R
             ) -> R? {
-                guard
-                    let ptr = unsafe path(at: index)
-                else {
+                guard let start = unsafe path(at: index) else {
                     return nil
                 }
 
                 var length = 0
-                while (unsafe ptr[length]) != 0 {
+                while (unsafe start[length]) != 0 {
                     length += 1
                 }
 
-                let span = unsafe Span(_unsafeStart: ptr, count: length)
+                let span = unsafe Span(_unsafeStart: start, count: length)
                 return body(span)
             }
 
@@ -71,14 +76,12 @@
                 at index: Index,
                 _ body: (Swift::String) -> R
             ) -> R? {
-                guard
-                    let ptr = unsafe path(at: index)
-                else {
+                guard let start = unsafe path(at: index) else {
                     return nil
                 }
 
-                let str = unsafe Swift::String(cString: ptr)
-                return body(str)
+                let text = unsafe Swift::String(cString: start)
+                return body(text)
             }
 
             public static func pathString(at index: Index) -> Swift::String? {

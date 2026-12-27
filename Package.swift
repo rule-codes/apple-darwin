@@ -258,6 +258,15 @@ let package = Package(
             ]
         ),
         .testTarget(
+            name: "Apple Darwin Loader Tests",
+            dependencies: [
+                .target(name: "Apple Darwin Loader"),
+                .product(name: "Loader", package: "loader", condition: .when(traits: ["Loader"])),
+                .product(name: "Ordinal", package: "ordinal", condition: .when(traits: ["Loader"])),
+                .product(name: "Tagged", package: "tagged", condition: .when(traits: ["Loader"])),
+            ]
+        ),
+        .testTarget(
             name: "Apple Darwin Memory Tests",
             dependencies: [
                 .target(name: "Apple Darwin Memory"),

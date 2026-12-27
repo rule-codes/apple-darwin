@@ -30,6 +30,9 @@
 
             public init(adopting name: Name, context: UInt64? = nil) throws(Error) {
                 try name.check(MACH_PORT_RIGHT_RECEIVE)
+                guard try name.isGuarded() == (context != nil) else {
+                    throw .kernel(code: KERN_INVALID_ARGUMENT)
+                }
                 self.name = name
                 self.context = context
             }
@@ -82,16 +85,14 @@
         }
 
         public mutating func removeGuard() throws(Apple.Darwin.Kernel.Port.Error) {
-            let result = name.unprotect(context: context ?? 0)
+            guard let context else { throw .kernel(code: KERN_INVALID_ARGUMENT) }
+            let result = name.unprotect(context: context)
             guard result == KERN_SUCCESS else { throw Apple.Darwin.Kernel.Port.Error(result) }
-            context = nil
+            self.context = nil
         }
 
         public func makeSendCount() throws(Apple.Darwin.Kernel.Port.Error) -> UInt32 {
-            var status = mach_port_status_t()
-            let result = name.readStatus(&status)
-            guard result == KERN_SUCCESS else { throw Apple.Darwin.Kernel.Port.Error(result) }
-            return status.mps_mscount
+            try name.status().mps_mscount
         }
 
         public func setMakeSendCount(_ count: UInt32) throws(Apple.Darwin.Kernel.Port.Error) {

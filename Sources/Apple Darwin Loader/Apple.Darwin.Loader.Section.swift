@@ -52,34 +52,13 @@
                 in header: Apple.Darwin.Loader.Image.Header,
                 _ body: (Loader.Section.Bounds) -> R
             ) -> R? {
-                guard let machO = name.machO else {
-                    return nil
+                unsafe withDataBytes(for: name, in: header) { buffer in
+                    let bounds = unsafe Loader.Section.Bounds(
+                        imageAddress: header.address,
+                        buffer: buffer
+                    )
+                    return body(bounds)
                 }
-
-                var size: CUnsignedLong = 0
-
-                guard
-                    let start = unsafe getsectiondata(
-                        header.header64,
-                        machO.segment.utf8Start,
-                        machO.section.utf8Start,
-                        &size
-                    ), size > 0
-                else {
-                    return nil
-                }
-
-                let buffer = unsafe UnsafeRawBufferPointer(
-                    start: start,
-                    count: Int(clamping: size)
-                )
-
-                let bounds = unsafe Loader.Section.Bounds(
-                    imageAddress: header.address,
-                    buffer: buffer
-                )
-
-                return body(bounds)
             }
 
             public static func data(

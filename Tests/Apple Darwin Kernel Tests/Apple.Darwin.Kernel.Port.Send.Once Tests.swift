@@ -33,6 +33,18 @@
             #expect(name.references(MACH_PORT_RIGHT_SEND_ONCE) == nil)
             _ = consume receive
         }
+
+        #if os(macOS)
+            @Test(.timeLimit(.minutes(1)))
+            func `a right given back twice ends the process`() async {
+                await #expect(processExitsWith: .failure) {
+                    let receive = try Apple.Darwin.Kernel.Port.Receive()
+                    let name = try Apple.Darwin.Kernel.Port.Send.Once(to: receive).take()
+                    _ = Apple.Darwin.Kernel.Port.Send.Once(unchecked: name)
+                    _ = Apple.Darwin.Kernel.Port.Send.Once(unchecked: name)
+                }
+            }
+        #endif
     }
 
 #endif

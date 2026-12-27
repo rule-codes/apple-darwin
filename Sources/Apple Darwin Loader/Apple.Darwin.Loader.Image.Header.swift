@@ -8,12 +8,12 @@
         extension Apple.Darwin.Loader.Image {
 
             @safe
-            public struct Header: Sendable, Equatable {
+            public struct Header: Equatable {
 
                 // SAFETY: the address of a Mach-O header that dyld has mapped; the header is never
                 // written after the image is loaded, and the value itself is never mutated after init.
                 @unsafe
-                nonisolated(unsafe) public let rawValue: UnsafeRawPointer
+                public let rawValue: UnsafeRawPointer
 
                 @unsafe
                 @inlinable
