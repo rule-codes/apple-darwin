@@ -4,9 +4,9 @@
     extension timespec {
 
         package init(_ duration: Duration) {
-            let (seconds, attoseconds) = duration.components
-            let nanoseconds = attoseconds / 1_000_000_000
-            self.init(tv_sec: Int(seconds), tv_nsec: Int(nanoseconds))
+            let bounded = min(max(duration, .seconds(Int.min)), .seconds(Int.max))
+            let (seconds, attoseconds) = bounded.components
+            self.init(tv_sec: Int(seconds), tv_nsec: Int(attoseconds / 1_000_000_000))
         }
 
         package init?(_ duration: Duration?) {

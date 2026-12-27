@@ -112,27 +112,6 @@
     extension Apple.Darwin.File.Stats {
 
         internal init(_from sb: PlatformStat) {
-            let atime = Time::Time.Instant(
-                _unchecked: (),
-                secondsSinceUnixEpoch: Int64(sb.st_atimespec.tv_sec),
-                nanosecondFraction: Int32(sb.st_atimespec.tv_nsec)
-            )
-            let mtime = Time::Time.Instant(
-                _unchecked: (),
-                secondsSinceUnixEpoch: Int64(sb.st_mtimespec.tv_sec),
-                nanosecondFraction: Int32(sb.st_mtimespec.tv_nsec)
-            )
-            let ctime = Time::Time.Instant(
-                _unchecked: (),
-                secondsSinceUnixEpoch: Int64(sb.st_ctimespec.tv_sec),
-                nanosecondFraction: Int32(sb.st_ctimespec.tv_nsec)
-            )
-            let btime = Time::Time.Instant(
-                _unchecked: (),
-                secondsSinceUnixEpoch: Int64(sb.st_birthtimespec.tv_sec),
-                nanosecondFraction: Int32(sb.st_birthtimespec.tv_nsec)
-            )
-
             let base = ISO.`9945`.Kernel.File.Stats(
                 size: ISO.`9945`.Kernel.File.Size(Int64(sb.st_size)),
                 type: ISO.`9945`.Kernel.File.Stats.Kind(mode: sb.st_mode),
@@ -144,12 +123,22 @@
                 inode: ISO.`9945`.Kernel.Inode(UInt64(sb.st_ino)),
                 device: ISO.`9945`.Kernel.Device(UInt64(UInt32(bitPattern: sb.st_dev))),
                 linkCount: ISO.`9945`.Kernel.Link.Count(_unchecked: Cardinal(UInt(sb.st_nlink))),
-                accessTime: atime,
-                modificationTime: mtime,
-                changeTime: ctime
+                accessTime: Time.Instant(sb.st_atimespec),
+                modificationTime: Time.Instant(sb.st_mtimespec),
+                changeTime: Time.Instant(sb.st_ctimespec)
             )
 
-            self.init(base: base, birthtime: btime)
+            self.init(base: base, birthtime: Time.Instant(sb.st_birthtimespec))
         }
     }
+
+    extension Time.Instant {
+
+        internal init(_ time: timespec) {
+            self =
+                Self(_unchecked: (), secondsSinceUnixEpoch: Int64(time.tv_sec), nanosecondFraction: 0)
+                + .nanoseconds(time.tv_nsec)
+        }
+    }
+
 #endif

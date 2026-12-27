@@ -34,7 +34,7 @@
 
         @unsafe
         public init?(_ data: Apple.Darwin.Kernel.Event.Queue.Event.Data) {
-            unsafe self.init(bitPattern: UInt(data.underlying))
+            unsafe self.init(bitPattern: UInt(truncatingIfNeeded: data.underlying))
         }
     }
 

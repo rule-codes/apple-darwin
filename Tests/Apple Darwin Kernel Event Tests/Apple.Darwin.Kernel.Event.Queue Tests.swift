@@ -165,6 +165,14 @@
             #expect(try queue.poll(into: &none, timeout: nil) == 0)
         }
 
+        @Test(arguments: [Duration.seconds(Int64.max), .seconds(Int64.max) * 10])
+        func `a poll whose timeout no clock can hold still reports what is there`(timeout: Duration) throws {
+            let queue = try Kernel.Event.Queue()
+            try queue.wakeup()()
+            var events = Self.room(1)
+            #expect(try queue.poll(into: &events, timeout: timeout) == 1)
+        }
+
         @Test
         func `a negative timeout and an unknown descriptor are errors`() throws {
             let queue = try Kernel.Event.Queue()

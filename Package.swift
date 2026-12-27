@@ -231,6 +231,7 @@ let package = Package(
                 .product(name: "ISO 9945", package: "iso-9945"),
                 .product(name: "ISO 9945 Kernel Socket", package: "iso-9945"),
                 .product(name: "Path", package: "path"),
+                .product(name: "Time", package: "time"),
             ]
         ),
         .testTarget(

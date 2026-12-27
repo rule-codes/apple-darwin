@@ -42,13 +42,7 @@
                 do throws(Error) {
                     try Self.register(rawDescriptor: rawFd, events: [trigger])
                 } catch {
-                    if case .kevent(let code) = error,
-                        code == .EBADF || code == .ENOENT
-                    {
-
-                    } else {
-                        assertionFailure("wakeup trigger failed: \(error)")
-                    }
+                    return
                 }
             }
         }
