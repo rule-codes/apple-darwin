@@ -57,8 +57,8 @@
             seconds: Int,
             nanoseconds: Int,
             expected: Duration
-        ) throws {
-            let epoch = try Time.Instant(secondsSinceUnixEpoch: 0)
+        ) {
+            let epoch = Time.Instant(secondsSinceUnixEpoch: 0)
             #expect(Time.Instant(timespec(tv_sec: seconds, tv_nsec: nanoseconds)) - epoch == expected)
         }
     }
