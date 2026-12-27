@@ -8,16 +8,6 @@
         public static let noCache = Self(rawValue: 1 << 30)
 
         public static let eventOnly = Self(rawValue: O_EVTONLY)
-
-        @usableFromInline
-        internal var needsNoCache: Bool {
-            contains(.noCache)
-        }
-
-        @usableFromInline
-        internal var openFlags: Int32 {
-            rawValue & ~(1 << 30)
-        }
     }
 
 #endif

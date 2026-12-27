@@ -25,6 +25,29 @@
             #expect(stats.device.rawValue == UInt64(UInt32(bitPattern: -1)))
         }
 
+        #if os(macOS)
+            @Test
+            func `a link is followed or read itself, and a file is as old as it was made`() throws {
+                try Folder.with { folder in
+                    try folder.write("contents", to: "file")
+                    try #require(unsafe symlink("file", folder.name + "/link") == 0)
+                    let link = try folder.path("link")
+
+                    let followed = try Apple.Darwin.File.Stats.get(path: link)
+                    let file = try Apple.Darwin.File.Stats.get(path: folder.path("file"))
+                    let itself = try Apple.Darwin.File.Stats.lget(path: link)
+
+                    #expect(followed == file)
+                    #expect(file.size == ISO.`9945`.Kernel.File.Size(8))
+                    #expect(file.birthtime <= file.modificationTime)
+                    #expect(itself.inode != file.inode)
+                    #expect(throws: ISO.`9945`.Kernel.File.Stats.Error.self) {
+                        _ = try Apple.Darwin.File.Stats.lget(path: folder.path("missing"))
+                    }
+                }
+            }
+        #endif
+
         @Test(arguments: [
             (5, 7, Duration.seconds(5) + .nanoseconds(7)),
             (5, 3_000_000_000, .seconds(8)),

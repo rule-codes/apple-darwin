@@ -17,11 +17,5 @@
         func `eventOnly matches O_EVTONLY`() {
             #expect(ISO.`9945`.Kernel.File.Open.Options.eventOnly.rawValue == O_EVTONLY)
         }
-
-        @Test
-        func `eventOnly leaves the open flags intact`() {
-            #expect(ISO.`9945`.Kernel.File.Open.Options.eventOnly.openFlags == O_EVTONLY)
-            #expect(!ISO.`9945`.Kernel.File.Open.Options.eventOnly.needsNoCache)
-        }
     }
 #endif
