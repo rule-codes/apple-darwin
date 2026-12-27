@@ -7,7 +7,7 @@
     import Testing
 
     @inline(never)
-    private func keep<T>(_ value: T) -> T { value }
+    private func keep(_ block: UnsafeMutableRawPointer?) -> UnsafeMutableRawPointer? { unsafe block }
 
     @inline(never)
     private func tracedNamedAllocation() {
@@ -64,12 +64,12 @@
         @Test
         func `a recording changes no count`() {
             _ = Apple.Darwin.Memory.Allocation.Count.capture()
-            _ = Apple.Darwin.Memory.Allocation.Count.measure { tracedUncountedAllocation() }
             let plain = Apple.Darwin.Memory.Allocation.Count.measure { tracedUncountedAllocation() }
             var recorded = Apple.Darwin.Memory.Allocation.Count()
             _ = Apple.Darwin.Memory.Allocation.Trace.record(depth: Cardinal(32), capacity: Cardinal(4096)) {
                 recorded = Apple.Darwin.Memory.Allocation.Count.measure { tracedUncountedAllocation() }
             }
+            #expect(plain == Apple.Darwin.Memory.Allocation.Count(calls: .one, bytes: Cardinal(72)))
             #expect(plain == recorded)
         }
     }
