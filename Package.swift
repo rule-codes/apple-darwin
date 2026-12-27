@@ -160,6 +160,8 @@ let package = Package(
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Error", package: "error"),
                 .product(name: "ISO 9945", package: "iso-9945"),
+                .product(name: "Path", package: "path"),
+                .product(name: "Time", package: "time"),
             ]
         ),
 
