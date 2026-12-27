@@ -22,7 +22,7 @@
 
                 while currentIndex < end {
                     let index = currentIndex
-                    currentIndex += .one
+                    currentIndex = currentIndex.successor.saturating()
 
                     guard let header = Apple.Darwin.Loader.Image.header(at: index) else {
                         continue

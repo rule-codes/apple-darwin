@@ -20,11 +20,14 @@
                 Count(_unchecked: Cardinal(UInt(_dyld_image_count())))
             }
 
+            private static func number(of index: Index) -> UInt32? {
+                UInt32(exactly: UInt(bitPattern: Int(bitPattern: index)))
+            }
+
             public static func header(at index: Index) -> Header? {
                 guard
-                    let header = unsafe _dyld_get_image_header(
-                        UInt32(index)
-                    )
+                    let number = number(of: index),
+                    let header = unsafe _dyld_get_image_header(number)
                 else {
                     return nil
                 }
@@ -32,12 +35,14 @@
             }
 
             public static func slide(at index: Index) -> Difference {
-                Difference(exactly: _dyld_get_image_vmaddr_slide(UInt32(index)))
+                guard let number = number(of: index) else { return .zero }
+                return Difference(exactly: _dyld_get_image_vmaddr_slide(number))
             }
 
             @unsafe
             internal static func path(at index: Index) -> UnsafePointer<CChar>? {
-                unsafe _dyld_get_image_name(UInt32(index))
+                guard let number = number(of: index) else { return nil }
+                return unsafe _dyld_get_image_name(number)
             }
         }
 
@@ -48,9 +53,7 @@
                 _ body: (Swift::Span<CChar>) -> R
             ) -> R? {
                 guard
-                    let ptr = unsafe _dyld_get_image_name(
-                        UInt32(index)
-                    )
+                    let ptr = unsafe path(at: index)
                 else {
                     return nil
                 }
@@ -69,9 +72,7 @@
                 _ body: (Swift::String) -> R
             ) -> R? {
                 guard
-                    let ptr = unsafe _dyld_get_image_name(
-                        UInt32(index)
-                    )
+                    let ptr = unsafe path(at: index)
                 else {
                     return nil
                 }
