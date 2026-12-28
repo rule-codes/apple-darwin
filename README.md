@@ -1,5 +1,7 @@
 # apple-darwin
 
+Not affiliated with or endorsed by Apple.
+
 Use this package when you need what Darwin offers beyond POSIX: kqueue, file cloning, extended attributes, sysctl, the images and sections dyld has loaded, and Spotlight metadata attribute names.
 
 Class: standard.
@@ -12,9 +14,10 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `.product(name: "Apple Darwin", package: "apple-darwin")`
 - `.product(name: "Apple Darwin Kernel", package: "apple-darwin")`
 - `.product(name: "Apple Darwin Kernel Event", package: "apple-darwin")`
+- `.product(name: "Apple Darwin Kernel Process", package: "apple-darwin")`
 - `.product(name: "Apple Darwin Kernel System", package: "apple-darwin")`
 - `.product(name: "Apple Darwin Kernel Time", package: "apple-darwin")`
-- `.product(name: "Apple Darwin Loader", package: "apple-darwin")`
+- `.product(name: "Apple Darwin Loader", package: "apple-darwin")`, which needs `traits: ["Loader"]` on the `.package` line
 - `.product(name: "Apple Darwin Memory", package: "apple-darwin")`
 - `.product(name: "Apple Darwin Metadata", package: "apple-darwin")`
 
@@ -23,6 +26,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `Apple Darwin` (library)
 - `Apple Darwin Kernel` (library)
 - `Apple Darwin Kernel Event` (library)
+- `Apple Darwin Kernel Process` (library)
 - `Apple Darwin Kernel System` (library)
 - `Apple Darwin Kernel Time` (library)
 - `Apple Darwin Loader` (library)
