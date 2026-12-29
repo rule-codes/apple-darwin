@@ -1,4 +1,5 @@
 #if os(macOS) || os(iOS) || os(tvOS) || os(watchOS) || os(visionOS)
+    import Darwin
     import Testing
 
     @testable import Apple_Darwin_Kernel
@@ -11,6 +12,14 @@
     }
 
     extension Apple.Darwin.Kernel.Thread.Current.Test.Unit {
+        @Test
+        func `a set quality of service is the calling thread's`() {
+            Apple.Darwin.Kernel.Thread.current { thread in
+                thread.set(qos: .utility)
+                #expect(qos_class_self() == QOS_CLASS_UTILITY)
+            }
+        }
+
         @Test
         func `naming the calling thread reads back the same name`() throws {
             try Apple.Darwin.Kernel.Thread.current { thread throws(Apple.Darwin.Kernel.Thread.Name.Error) in

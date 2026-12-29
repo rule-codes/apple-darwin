@@ -24,6 +24,15 @@
         public static let background = Self(rawValue: QOS_CLASS_BACKGROUND.rawValue)
 
         public static let unspecified = Self(rawValue: QOS_CLASS_UNSPECIFIED.rawValue)
+
+        public static var main: Self { Self(qos_class_main()) }
+    }
+
+    extension Apple.Darwin.Kernel.Thread.QoS {
+
+        internal init(_ qosClass: qos_class_t) {
+            self.init(rawValue: qosClass.rawValue)
+        }
     }
 
     extension Apple.Darwin.Kernel.Thread.QoS {

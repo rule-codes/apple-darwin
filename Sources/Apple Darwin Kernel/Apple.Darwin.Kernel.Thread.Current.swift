@@ -34,6 +34,11 @@
             return try Apple.Darwin.Kernel.Thread.Name(Swift::String(decoding: bytes, as: UTF8.self))
         }
 
+        public func set(qos: Apple.Darwin.Kernel.Thread.QoS) {
+            guard let qosClass = qos.qosClass else { return }
+            _ = pthread_set_qos_class_self_np(qosClass, 0)
+        }
+
         public func set(name: Apple.Darwin.Kernel.Thread.Name) throws(Apple.Darwin.Kernel.Thread.Name.Error) {
             let result = unsafe name.withCString { unsafe pthread_setname_np($0) }
             guard result == 0 else {
