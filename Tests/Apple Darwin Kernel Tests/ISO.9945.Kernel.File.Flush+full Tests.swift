@@ -18,6 +18,9 @@
                 let descriptor = ISO.`9945`.Kernel.Descriptor(_rawValue: raw)
                 try Flush.fullFsync(descriptor)
                 try Flush.barrierFsync(descriptor)
+                try Flush.data(descriptor)
+                try Flush.full(descriptor)
+                try Flush.barrier(descriptor)
             }
             #expect(throws: Flush.Error.self) { try Flush.fullFsync(ISO.`9945`.Kernel.Descriptor.invalid) }
             #expect(throws: Flush.Error.self) { try Flush.barrierFsync(ISO.`9945`.Kernel.Descriptor.invalid) }
