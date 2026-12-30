@@ -1,8 +1,10 @@
 #if os(macOS)
     internal import Darwin
+    import Product_Macro
 
     extension Apple.Darwin.Kernel.Process {
 
+        @Memberwise
         public struct Task: Sendable, Hashable {
             public var resident: Cardinal
 
@@ -13,20 +15,6 @@
             public var user: Swift.Duration
 
             public var system: Swift.Duration
-
-            public init(
-                resident: Cardinal,
-                virtual: Cardinal,
-                threads: Cardinal,
-                user: Swift.Duration,
-                system: Swift.Duration
-            ) {
-                self.resident = resident
-                self.virtual = virtual
-                self.threads = threads
-                self.user = user
-                self.system = system
-            }
         }
     }
 
