@@ -20,7 +20,7 @@
                     throw .exists
 
                 case ENOTSUP:
-                    throw .notSupported
+                    throw .notSupported(code)
 
                 case EPERM, EACCES:
                     throw .permission(code)
