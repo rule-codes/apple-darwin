@@ -1,5 +1,7 @@
 #if os(macOS) || os(iOS) || os(tvOS) || os(watchOS) || os(visionOS)
     import Darwin
+    import Foundation
+    import Standard_Library_Extensions_Test_Support
     import Testing
 
     @testable import Apple_Darwin_Kernel
@@ -12,12 +14,15 @@
     }
 
     extension Apple.Darwin.Kernel.Thread.Current.Test.Unit {
-        @Test
-        func `a set quality of service is the calling thread's`() {
-            Apple.Darwin.Kernel.Thread.current { thread in
-                thread.set(qos: .utility)
-                #expect(qos_class_self() == QOS_CLASS_UTILITY)
+        @Test(.hang)
+        func `a set quality of service is the calling thread's`() async {
+            let read = await withCheckedContinuation { (done: CheckedContinuation<UInt32, Never>) in
+                Foundation.Thread.detachNewThread {
+                    Apple.Darwin.Kernel.Thread.current { thread in thread.set(qos: .utility) }
+                    done.resume(returning: qos_class_self().rawValue)
+                }
             }
+            #expect(read == QOS_CLASS_UTILITY.rawValue)
         }
 
         @Test
