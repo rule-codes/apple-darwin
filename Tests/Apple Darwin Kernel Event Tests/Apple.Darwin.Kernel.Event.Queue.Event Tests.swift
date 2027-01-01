@@ -1,5 +1,6 @@
 #if canImport(Darwin)
     import Darwin
+    import Standard_Library_Extensions_Test_Support
     import Testing
 
     @_spi(Syscall) import ISO_9945
@@ -20,7 +21,7 @@
 
     extension Kernel.Event.Queue.Event.Test.Unit {
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `event roundtrips through C conversion`() throws {
 
             let pipe = try ISO.`9945`.Kernel.Pipe.pipe()

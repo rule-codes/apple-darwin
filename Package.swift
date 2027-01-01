@@ -104,6 +104,7 @@ let package = Package(
             traits: ["File", "Socket", .trait(name: "Loader", condition: .when(traits: ["Loader"]))]
         ),
         .package(url: "https://github.com/rule-codes/product", branch: "main", traits: ["Macro"]),
+        .package(url: "https://github.com/rule-codes/standard-library-extensions", branch: "main"),
     ],
     targets: [
 
@@ -229,6 +230,7 @@ let package = Package(
                 .product(name: "ISO 9945 Kernel Socket", package: "iso-9945"),
                 .product(name: "Path", package: "path"),
                 .product(name: "Time", package: "time"),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions"),
             ]
         ),
         .testTarget(
@@ -239,6 +241,7 @@ let package = Package(
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "ISO 9945", package: "iso-9945"),
                 .product(name: "ISO 9945 Kernel File", package: "iso-9945"),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions"),
             ]
         ),
         .testTarget(
@@ -270,6 +273,7 @@ let package = Package(
                 .target(name: "Apple Darwin Memory"),
                 .target(name: "Apple Darwin"),
                 .product(name: "Cardinal", package: "cardinal"),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions"),
             ]
         ),
         .testTarget(

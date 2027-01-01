@@ -4,10 +4,11 @@
     import Apple_Darwin_Kernel
     import Darwin
     import ISO_9945_Kernel_Socket
+    import Standard_Library_Extensions_Test_Support
     import Testing
 
     extension Apple.Darwin.Kernel.Socket.Send {
-        @Suite(.timeLimit(.minutes(1))) struct Test {}
+        @Suite(.hang) struct Test {}
     }
 
     extension Apple.Darwin.Kernel.Socket.Send.Test {

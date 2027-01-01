@@ -2,6 +2,7 @@
     import Clock
     import Apple_Darwin_Kernel
     import Darwin
+    import Standard_Library_Extensions_Test_Support
     import Testing
 
     extension Clock.Continuous {
@@ -11,7 +12,7 @@
     }
 
     extension Clock.Continuous.Test.Unit {
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `now lies between two direct readings of CLOCK_MONOTONIC_RAW`() {
             let before = Self.reading()
             let now = Clock.Continuous.now

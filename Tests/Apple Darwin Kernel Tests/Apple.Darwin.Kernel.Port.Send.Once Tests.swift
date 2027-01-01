@@ -3,6 +3,7 @@
     import Apple_Darwin_Kernel
     import Darwin
     import Darwin_Kernel_Shims
+    import Standard_Library_Extensions_Test_Support
     import Testing
 
     @Suite struct `Apple.Darwin.Kernel.Port.Send.Once Tests` {
@@ -35,7 +36,7 @@
         }
 
         #if os(macOS)
-            @Test(.timeLimit(.minutes(1)))
+            @Test(.hang)
             func `a right given back twice ends the process`() async {
                 await #expect(processExitsWith: .failure) {
                     let receive = try Apple.Darwin.Kernel.Port.Receive()

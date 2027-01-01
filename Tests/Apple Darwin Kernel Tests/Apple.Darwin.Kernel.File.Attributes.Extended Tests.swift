@@ -4,6 +4,7 @@
     import Error
     @_spi(Syscall) import ISO_9945
     import Path
+    import Standard_Library_Extensions_Test_Support
     import Testing
 
     @Suite struct `Apple.Darwin.Kernel.File.Attributes.Extended Tests` {
@@ -39,7 +40,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `all attributes of one file are copied to another`() throws {
             try Folder.with { folder in
                 try folder.write("one", to: "one")

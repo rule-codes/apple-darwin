@@ -1,6 +1,7 @@
 import Apple_Darwin_Kernel
 import Error
 @_spi(Syscall) import ISO_9945
+import Standard_Library_Extensions_Test_Support
 import Testing
 
 #if os(macOS) || os(iOS) || os(tvOS) || os(watchOS) || os(visionOS)
@@ -70,7 +71,7 @@ extension `Apple.Darwin.Mount Tests`.Test.Unit {
             #expect(try Apple.Darwin.Kernel.File.Clone.Capability.probe(at: root.view) == .reflink)
         }
 
-        @Test(.timeLimit(.minutes(1))) func `a path and a descriptor of one file lie on one mount of the table`() throws {
+        @Test(.hang) func `a path and a descriptor of one file lie on one mount of the table`() throws {
             let devices: Path = "/dev"
             let raw = unsafe open("/dev/null", O_RDONLY | O_CLOEXEC)
             try #require(raw >= 0)

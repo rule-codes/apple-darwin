@@ -4,6 +4,7 @@
     import Apple_Darwin
     import Cardinal
     import Darwin
+    import Standard_Library_Extensions_Test_Support
     import Testing
 
     enum `Apple.Darwin.Memory.Allocation.Count Tests` {}
@@ -59,7 +60,7 @@
             #expect(kept.count == 4096)
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `an allocation on another thread is in capture and not in measure`() {
             let before = Apple.Darwin.Memory.Allocation.Count.capture()
             var thread: pthread_t?

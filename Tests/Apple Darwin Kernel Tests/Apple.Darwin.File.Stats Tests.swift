@@ -1,6 +1,7 @@
 #if os(macOS) || os(iOS) || os(tvOS) || os(watchOS) || os(visionOS)
     import Darwin
     @_spi(Syscall) import ISO_9945
+    import Standard_Library_Extensions_Test_Support
     import Testing
     import Time
 
@@ -14,7 +15,7 @@
     }
 
     extension Apple.Darwin.File.Stats.Test.`Edge Case` {
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `a descriptor whose device number is negative stats without trapping`() throws {
             let raw = socket(AF_UNIX, SOCK_STREAM, 0)
             try #require(raw >= 0)

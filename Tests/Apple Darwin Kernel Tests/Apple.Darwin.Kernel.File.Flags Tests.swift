@@ -3,6 +3,7 @@
     import Error
     @_spi(Syscall) import ISO_9945
     import Path
+    import Standard_Library_Extensions_Test_Support
     import Testing
 
     import Apple_Darwin_Kernel
@@ -55,7 +56,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `flags are set and read by descriptor`() throws {
             try withFile { name in
                 let raw = unsafe open(name, O_RDONLY)
@@ -68,7 +69,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `an immutable file refuses a write and a delete`() throws {
             try withFile { name in
                 let path = try Path(validating: name)
