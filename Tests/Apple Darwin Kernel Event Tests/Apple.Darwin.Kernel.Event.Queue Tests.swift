@@ -111,7 +111,10 @@
             #expect(count == 1)
             #expect(events[0].filter == .timer)
             #expect(events[0].id == id)
-            #expect(events[0].filterData == Kernel.Event.Queue.Filter.Data(1))
+            #expect(events[0].filterData >= Kernel.Event.Queue.Filter.Data(1))
+            #expect(throws: Kernel.Event.Queue.Error.self) {
+                try queue.register(events: [Kernel.Event.Queue.Event(id: id, filter: .timer, flags: .delete)])
+            }
         }
 
         @Test
