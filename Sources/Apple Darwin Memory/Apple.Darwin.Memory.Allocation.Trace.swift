@@ -2,7 +2,7 @@
 
     public import Apple_Darwin
     public import Cardinal
-    import Darwin_Memory_Shims
+    import Apple_Darwin_Memory_Shims
 
     extension Apple.Darwin.Memory.Allocation {
 

@@ -45,6 +45,10 @@ let package = Package(
             name: "Apple Darwin Metadata",
             targets: ["Apple Darwin Metadata"]
         ),
+        .library(
+            name: "Apple Darwin Memory Shims",
+            targets: ["Apple Darwin Memory Shims"]
+        ),
     ],
     traits: [
         .trait(name: "Loader", description: "Dynamic library loader (dyld/dlopen)")
@@ -120,7 +124,7 @@ let package = Package(
             dependencies: []
         ),
         .target(
-            name: "Darwin Memory Shims",
+            name: "Apple Darwin Memory Shims",
             dependencies: []
         ),
 
@@ -202,7 +206,7 @@ let package = Package(
             name: "Apple Darwin Memory",
             dependencies: [
                 .target(name: "Apple Darwin"),
-                .target(name: "Darwin Memory Shims"),
+                .target(name: "Apple Darwin Memory Shims"),
                 .product(name: "Cardinal", package: "cardinal"),
             ]
         ),
