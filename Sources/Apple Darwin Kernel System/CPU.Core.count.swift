@@ -13,7 +13,7 @@
                 value = 0
             }
             guard value > 0, let count = UInt(exactly: value) else {
-                return Count(_unchecked: Cardinal(1 as UInt))
+                return Count(_unchecked: Cardinal.one)
             }
             return Count(_unchecked: Cardinal(count))
         }

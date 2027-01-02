@@ -13,7 +13,7 @@
             let opened = (0..<64 as Range<Int32>).map { _ in dup(0) }
             defer { for descriptor in opened { close(descriptor) } }
             #expect(opened.allSatisfy { $0 >= 0 })
-            #expect(try Descriptors(of: .current).count >= Cardinal(UInt(65)))
+            #expect(try Descriptors(of: .current).count >= Cardinal(65))
         }
 
         @Test
